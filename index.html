@@ -6,9 +6,9 @@
 <title>易經九型人格篇起卦器</title>
 <style>
 /* 單欄：問題與方法 → 起卦 → 本卦/之卦 */
-:root{--bg:#eef1ee;--card:#fbfcfb;--fg:#1c2a27;--mute:#586a65;--line:#cbd5d1;--accent:#a8322a;--on:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--accent:#e8776c;--on:#1a0b09;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--accent:#e8776c;--on:#1a0b09;color-scheme:dark}
+:root{--bg:#eef1ee;--card:#fbfcfb;--fg:#1c2a27;--mute:#586a65;--line:#cbd5d1;--accent:#a8322a;--on:#fff;--w木:#2e7d32;--w火:#c62828;--w土:#8d5a00;--w金:#6b6b75;--w水:#1565c0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--accent:#e8776c;--on:#1a0b09;--w木:#7fd183;--w火:#ff8a80;--w土:#e6b84f;--w金:#d9d9e0;--w水:#7ab8ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--accent:#e8776c;--on:#1a0b09;--w木:#7fd183;--w火:#ff8a80;--w土:#e6b84f;--w金:#d9d9e0;--w水:#7ab8ff;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 "Noto Sans TC",sans-serif}
 main{max-width:36rem;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2{font-family:"Noto Serif TC",serif;margin:0}
@@ -25,6 +25,7 @@ select{font:inherit;width:100%;padding:8px;background:var(--card);color:var(--fg
 hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 h3{margin:16px 0 0;font-size:17px}dl{margin:0}dt{font-weight:700;color:var(--accent);margin-top:8px}dd{margin:0}
 .wx{font-size:14px;margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.el{display:inline-block;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 6px;margin:0 2px;font-weight:700}
 footer{font-size:13px;color:var(--mute);margin-top:20px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&family=Noto+Serif+TC:wght@700&display=swap">
@@ -80,13 +81,14 @@ AREAS.forEach((a,k)=>{const l=document.createElement("label");l.textContent=a;co
 function draw(m){let r=crypto.getRandomValues(new Uint8Array(1))[0]%16,i=0;while(r>=W[m][i])r-=W[m][i++];return 6+i}
 // 八卦五行（順序同 T：坤震坎兌艮離巽乾）；相生順序：木火土金水
 const WX="土木水金土火木金".split("");
+const el=x=>`<span class="el" style="--c:var(--w${x})">${x}</span>`;
 function wuxing(bits){
  const lo=WX[bits&7], up=WX[bits>>3], d=("木火土金水".indexOf(lo)-"木火土金水".indexOf(up)+5)%5;
  // d：下卦在相生順序中比上卦前進幾步
  const [name,text]=[["比和","內外一致，也可能過度"],["外生內","環境支持你"],["外剋內","感到壓力"],["內剋外","想掌控局面，要費力"],["內生外","你在付出、消耗"]][d];
  const n=[0,1,2,3,4,5].filter(i=>bits>>i&1).length;
  const yy=n>3?"偏向行動，留意過度":n<3?"偏向等待與配合，留意停滯":"行動與配合均衡";
- return `<p class="wx">陽 ${n}・陰 ${6-n}：${yy}<br>上卦${up}、下卦${lo}・<b>${name}</b>：${text}</p>`;
+ return `<p class="wx">陽 ${n}・陰 ${6-n}：${yy}<br>上卦${el(up)}、下卦${el(lo)}・<b>${name}</b>：${text}</p>`;
 }
 function card(label,bits,vals){
  const lo=bits&7,up=bits>>3,n=KW[lo][up];
