@@ -6,9 +6,9 @@
 <title>易經九型人格篇起卦器</title>
 <style>
 /* 單欄：問題與方法 → 起卦 → 本卦/之卦 */
-:root{--bg:#eef1ee;--card:#fbfcfb;--fg:#1c2a27;--mute:#586a65;--line:#cbd5d1;--accent:#a8322a;--on:#fff;--w木:#2e7d32;--w火:#c62828;--w土:#8d5a00;--w金:#6b6b75;--w水:#1565c0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--accent:#e8776c;--on:#1a0b09;--w木:#7fd183;--w火:#ff8a80;--w土:#e6b84f;--w金:#d9d9e0;--w水:#7ab8ff;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--accent:#e8776c;--on:#1a0b09;--w木:#7fd183;--w火:#ff8a80;--w土:#e6b84f;--w金:#d9d9e0;--w水:#7ab8ff;color-scheme:dark}
+:root{--bg:#eef1ee;--card:#fbfcfb;--fg:#1c2a27;--mute:#586a65;--line:#cbd5d1;--accent:#a8322a;--on:#fff;--now:#1558b0;--next:#00707a;--habit:#a34a00;--adj:#2c6e1f;--me:#6a3ea1;--w木:#2e7d32;--w火:#c62828;--w土:#8d5a00;--w金:#6b6b75;--w水:#1565c0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--accent:#e8776c;--on:#1a0b09;--now:#82b6ff;--next:#5fd3dc;--habit:#ffab66;--adj:#a4dc7a;--me:#c9a6ff;--w木:#7fd183;--w火:#ff8a80;--w土:#e6b84f;--w金:#d9d9e0;--w水:#7ab8ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--accent:#e8776c;--on:#1a0b09;--now:#82b6ff;--next:#5fd3dc;--habit:#ffab66;--adj:#a4dc7a;--me:#c9a6ff;--w木:#7fd183;--w火:#ff8a80;--w土:#e6b84f;--w金:#d9d9e0;--w水:#7ab8ff;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 "Noto Sans TC",sans-serif}
 main{max-width:36rem;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2{font-family:"Noto Serif TC",serif;margin:0}
@@ -23,17 +23,22 @@ section{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 select{font:inherit;width:100%;padding:8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 hr{border:0;border-top:1px solid var(--line);margin:28px 0}
-h3{margin:16px 0 0;font-size:17px}dl{margin:0}dt{font-weight:700;color:var(--accent);margin-top:8px}dd{margin:0}
+h3{margin:16px 0 0;font-size:17px}dl{margin:0}dt{font-weight:700;margin-top:8px}dd{margin:0}
 .wx{font-size:14px;margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
 .el{display:inline-block;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 6px;margin:0 2px;font-weight:700}
 .ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.ck input{margin-top:6px;flex:none}
 ul{margin:4px 0;padding-left:1.2em}
+.k-now{--k:var(--now)}.k-next{--k:var(--next)}.k-habit{--k:var(--habit)}.k-adj{--k:var(--adj)}.k-me{--k:var(--me)}
+[class*="k-"],[class*="k-"] :is(p,li,dt,dd,h2,h3):not(.wx):not([class*="k-"]){color:var(--k)}
+section[class*="k-"]{color:var(--fg);border-color:var(--k);border-width:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;font-size:13px}.legend span{border:1px solid currentColor;border-radius:4px;padding:0 8px}
 footer{font-size:13px;color:var(--mute);margin-top:20px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&family=Noto+Serif+TC:wght@700&display=swap">
 <main>
 <h1>易經九型人格篇起卦器</h1>
 <p>心裡想好一個問題，由下往上抽六爻。<br><span style="color:var(--accent)">從其中一個領域選一個想法，一次只能選一個，選了新的會自動清掉其他的。</span><br>不選任何想法直接起卦，會照舊顯示四個領域的詮釋。<br>四個選單的前六項會隨九型人格型號改變。</p>
+<div class="legend" aria-label="顏色說明"><span style="color:var(--now)">藍：現況／起點</span><span style="color:var(--next)">青：之卦走向</span><span style="color:var(--habit)">橘：慣性／留意</span><span style="color:var(--adj)">綠：調整／行動</span><span style="color:var(--me)">紫：你的問題與依據</span><span style="color:var(--accent)">紅：變爻／操作</span></div>
 <label style="display:block;margin-bottom:12px">九型人格型號<select id="type2"></select></label>
 <div class="pick" id="qs" style="margin-bottom:16px"></div>
 <fieldset aria-label="起卦方法">
@@ -226,6 +231,31 @@ $("carea").onchange=checks;
 $("checks").onchange=()=>{$("cresult").innerHTML=""};
 $("judge").onclick=judge;
 checks();
+// 依內容性質上色：同一類項目顏色相同
+const KINDS=[[/^(本卦|起點|目前較像|一、|位置與路線)/,"now"],[/^之卦/,"next"],[/^(照慣性|二、|退回提醒)/,"habit"],[/^(調整後|三、|四、|本週一件事|可轉向)/,"adj"],[/^(你的問題|你的依據)/,"me"]];
+const kindOf=t=>(KINDS.find(x=>x[0].test(t))||[])[1];
+function paint(){
+ document.querySelectorAll("#out section,#route section,#cresult section").forEach(sec=>{
+  const f=sec.firstElementChild, k=f&&f.tagName==="P"&&kindOf(f.textContent);
+  if(!k)return;
+  sec.classList.add("k-"+k);
+  // 卡片標籤、卦名與路線說明同色
+  [f,sec.querySelector("h2"),sec.querySelector("h2+p b")?.parentElement].forEach(e=>e&&e.classList.add("k-"+k));
+ });
+ document.querySelectorAll("#detail h3,#cresult h3").forEach(h=>{
+  const k=kindOf(h.textContent); if(!k)return;
+  for(let e=h;e&&(e===h||e.tagName!=="H3");e=e.nextElementSibling){
+   if(/^(九型理論|卦本身)/.test(e.textContent))break;
+   e.classList.add("k-"+k);
+  }
+ });
+ document.querySelectorAll("#cresult li").forEach(li=>{
+  const m=li.textContent.match(/（(慣性|調整)，/); if(m)li.classList.add(m[1]==="慣性"?"k-habit":"k-adj");
+ });
+}
+const mo=new MutationObserver(paint);
+["out","route","detail","cresult"].forEach(id=>mo.observe($(id),{childList:true,subtree:true}));
+paint();
 </script>
 
 </html>
