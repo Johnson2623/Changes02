@@ -184,7 +184,7 @@ function cast(){
  asked=k<0?null:{k,q:document.getElementById("q"+k).value};
  const m=document.querySelector("[name=m]:checked").value, v=[...Array(6)].map(()=>draw(m));
  let a=0,x=0;v.forEach((y,i)=>{if(y%2)a|=1<<i;if(y===6||y===9)x|=1<<i});
- document.getElementById("out").innerHTML=(asked?`<section style="grid-column:1/-1"><p>你的問題・${AREAS[asked.k]}</p><h2>${asked.q}</h2></section>`:"")+card("本卦",a,v).replace("</section>",explain(a,"本卦：看目前的處境。")+"</section>")+(x?card("之卦",a^x).replace("</section>",explain(a^x,"之卦：看可能的走向。")+"</section>"):"<section class="k-now"><p class="k-now">無變爻・守本卦</p><h2 class="k-now">局勢相對穩定</h2><p>目前沒有變爻，重點先看本卦的當下狀態與應對。</p></section>");
+ document.getElementById("out").innerHTML=(asked?`<section style="grid-column:1/-1"><p>你的問題・${AREAS[asked.k]}</p><h2>${asked.q}</h2></section>`:"")+card("本卦",a,v).replace("</section>",explain(a,"本卦：看目前的處境。")+"</section>")+(x?card("之卦",a^x).replace("</section>",explain(a^x,"之卦：看可能的走向。")+"</section>"):`<section class="k-now"><p class="k-now">無變爻・守本卦</p><h2 class="k-now">局勢相對穩定</h2><p>目前沒有變爻，重點先看本卦的當下狀態與應對。</p></section>`);
 }
 document.getElementById("go").onclick=cast;
 
@@ -197,7 +197,7 @@ const R=`蠱,艮,改到僵住、停在原地,升,接受微幅進步、穩步前�
 大畜,艮,備到不想動、卡在原地,泰,把所學拿出來幫人;觀,剝,越看越遠、聯繫漸稀,比,固定參加小圈子聚會;大畜,蠱,未結的事越積越多,大有,主動發表、讓成果被看見;觀,否,只講道理、拉開距離,益,做一件對方真在乎的事
 坎,困,越想越窄、陷入死胡同,比,靠近可信任的同路人;需,小畜,顧慮太多、施展不開,泰,鬆開緊繃、讓事情流動;需,夬,等到焦慮、急著攤牌,井,建立穩固可靠的做法;坎,師,全面備戰、防衛心重,渙,說出疑慮、把結化開
 豫,震,追新求刺激、容易跳開,坤,沉澱下來、踏實累積;兌,歸妹,一時衝動、倉促答應,節,為時間與花費設界線;豫,萃,什麼都攬、精力分散,小過,先做好眼前一件小事;兌,隨,跟著新鮮感漂移,履,守住分寸、履行承諾
-大壯,豐,版圖撐滿、卻容易過載,泰,剛柔並濟、讓氣流轉;乾,夬,立刻裁斷、缺乏緩衝,小畜,收一點力、留點餘地;大壯,夬,硬碰硬攤牌、傷和氣,大有,分享資源與功勞;乾,履,氣氛緊繃、如履虎冰,同人,平等對話、一起決定
+大壯,豐,版圖撐滿、卻容易過載,泰,剛柔並濟、讓氣流轉;乾,夬,立刻裁斷、缺乏緩衝,小畜,收一點力、留點餘地;大壯,夬,硬碰硬攤牌、傷和氣,大有,分享資源與功勞;乾,履,氣氛緊繃、如履薄冰,同人,平等對話、一起決定
 坤,剝,自己的重心漸漸流失,復,重新開機、找回起點;泰,需,太舒服就一路往後拖,升,每天只往前一小步;坤,比,附和團體、少表態,師,承擔一個清楚的角色;泰,明夷,把不滿藏進心底,大壯,溫和而清楚地說立場`.split(/\r?\n/).map(l=>l.split(";").map(c=>c.split(",")));
 function bitsOf(name){const n=N.indexOf(name)+1;for(let lo=0;lo<8;lo++){const up=KW[lo].indexOf(n);if(up>=0)return lo|up<<3}}
 const $=id=>document.getElementById(id);
