@@ -8,18 +8,18 @@
 /* 單欄：問題與方法 → 起卦 → 本卦/之卦 */
 :root{
  --bg:#eef1ee;--card:#fbfcfb;--fg:#1c2a27;--mute:#556661;--line:#cbd5d1;--on:#fff;
- --now:#124ea3;--next:#00636e;--habit:#9e3f00;--adj:#1f6116;--me:#5e2e9d;--accent:#a8241d;
+ --now:#124ea3;--next:#00636e;--habit:#9e3f00;--adj:#1f6116;--me:#5e2e9d;--accent:#a8241d;--core:#7d5b00;--core-b:#c99700;
  --w木:#246b28;--w火:#b52222;--w土:#855300;--w金:#5c5c66;--w水:#1256a3
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
  --bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--on:#1a0b09;
- --now:#82bfff;--next:#63dfe6;--habit:#ffb36b;--adj:#9be378;--me:#cfa8ff;--accent:#ff857a;
+ --now:#82bfff;--next:#63dfe6;--habit:#ffb36b;--adj:#9be378;--me:#cfa8ff;--accent:#ff857a;--core:#f5cc50;--core-b:#e0b330;
  --w木:#82d686;--w火:#ff8c82;--w土:#ebc059;--w金:#d9d9e2;--w水:#7ebcff;
  color-scheme:dark
 }}
 :root[data-theme="dark"]{
  --bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--on:#1a0b09;
- --now:#82bfff;--next:#63dfe6;--habit:#ffb36b;--adj:#9be378;--me:#cfa8ff;--accent:#ff857a;
+ --now:#82bfff;--next:#63dfe6;--habit:#ffb36b;--adj:#9be378;--me:#cfa8ff;--accent:#ff857a;--core:#f5cc50;--core-b:#e0b330;
  --w木:#82d686;--w火:#ff8c82;--w土:#ebc059;--w金:#d9d9e2;--w水:#7ebcff;
  color-scheme:dark
 }
@@ -49,6 +49,9 @@ dl{margin:0}dt{font-weight:700;margin-top:8px}dd{margin:0}
 .el{display:inline-block;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 6px;margin:0 2px;font-weight:700}
 .ck{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s}
 .ck:has(input:checked){color:var(--me);border-color:var(--me);border-left-color:var(--me);background:color-mix(in srgb,var(--me) 8%,var(--card))}
+.ck.ck-core{color:var(--core);border-color:color-mix(in srgb,var(--core-b) 55%,var(--line));border-left-color:var(--core-b);background:color-mix(in srgb,var(--core-b) 9%,var(--card))}
+.ck.ck-core:has(input:checked){color:var(--me);border-color:var(--me);border-left-color:var(--core-b);background:color-mix(in srgb,var(--me) 8%,var(--card))}
+.core-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--core);border:1px solid var(--core-b);border-radius:4px;padding:0 5px;margin-right:4px;vertical-align:1px}
 .ck input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--me)}
 .ck-no{font-size:12px;color:inherit;opacity:.75;min-width:1.6em;margin-top:3px;font-variant-numeric:tabular-nums}
 .ck-k{display:inline-block;font-weight:700;color:inherit;margin-right:2px}
@@ -70,7 +73,9 @@ section[class*="k-"]{border-color:var(--k);border-width:2px}
 
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;font-size:13px;font-weight:700}
 .legend span{border:1.5px solid currentColor;border-radius:999px;padding:2px 10px;background:var(--card)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 12px;font-size:14px;color:var(--mute)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px;font-size:14px;color:var(--mute)}
+.bar-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.core-hint{color:var(--core);font-weight:700;border:1px solid var(--core-b);background:color-mix(in srgb,var(--core-b) 12%,var(--card));border-radius:999px;padding:1px 10px;font-size:13px;white-space:nowrap}
 .stale{background:var(--card);border:1.5px dashed var(--accent);color:var(--accent);font-weight:700;padding:8px 12px;border-radius:6px;font-size:14px;margin-top:12px;display:none}
 .shift-tag{font-size:14px;margin:4px 0 10px}
 footer{font-size:13px;color:var(--mute);margin-top:20px}
@@ -79,7 +84,7 @@ footer{font-size:13px;color:var(--mute);margin-top:20px}
 <main>
 <h1>易經九型人格篇起卦器</h1>
 <p>心裡想好一個問題，由下往上抽六爻。<br><span style="color:var(--accent)">從其中一個領域選一個想法，一次只能選一個，選了新的會自動清掉其他的。</span><br>不選任何想法直接起卦，會照舊顯示四個領域的詮釋。<br>四個選單的「專屬探索」分組會隨九型人格型號改變。</p>
-<div class="legend" aria-label="顏色說明"><span style="color:var(--now)">藍：現況／起點</span><span style="color:var(--next)">青：之卦走向</span><span style="color:var(--habit)">橘：慣性／留意</span><span style="color:var(--adj)">綠：調整／行動</span><span style="color:var(--me)">紫：你的問題與依據</span><span style="color:var(--accent)">紅：變爻／操作</span></div>
+<div class="legend" aria-label="顏色說明"><span style="color:var(--now)">藍：現況／起點</span><span style="color:var(--next)">青：之卦走向</span><span style="color:var(--habit)">橘：慣性／留意</span><span style="color:var(--adj)">綠：調整／行動</span><span style="color:var(--me)">紫：你的問題與依據</span><span style="color:var(--accent)">紅：變爻／操作</span><span style="color:var(--core)">金：核心問題</span></div>
 <label style="display:block;margin-bottom:12px">九型人格型號<select id="type2"></select></label>
 <div class="pick" id="qs" style="margin-bottom:12px"></div>
 <div class="bar"><span id="qhint">未選特定問題（顯示四領域通用解讀）</span><button type="button" class="sub" id="clearQ">清除已選想法</button></div>
@@ -105,7 +110,7 @@ footer{font-size:13px;color:var(--mute);margin-top:20px}
 <label>型號<select id="type3"></select></label>
 <label>領域<select id="carea"></select></label>
 </div>
-<div class="bar"><span id="ccount">已勾選 0 項</span><button type="button" class="sub" id="clearC">清除勾選</button></div>
+<div class="bar"><div class="bar-info"><span id="ccount">已勾選 0 項（建議勾選 4～8 項）</span><span class="core-hint">金色問題是核心問題</span></div><button type="button" class="sub" id="clearC">清除勾選</button></div>
 <div id="checks" style="margin:8px 0 12px"></div>
 <button id="judge">看看比較像哪一卦</button>
 <div class="stale" id="cstale">勾選項目已變更，請點擊上方「看看比較像哪一卦」更新分析結果。</div>
@@ -441,18 +446,21 @@ function updateCheckCount(){
  $("judge").textContent=n?`看看比較像哪一卦（已選 ${n} 項）`:"看看比較像哪一卦";
 }
 
+// 各卦最具判別力的核心題索引（0=內在念頭，1=外在行為；每卦 1 題，共標示 10 題核心問題）
+const CORE_J={"乾":1,"坤":1,"屯":0,"需":0,"師":1,"比":1,"小畜":0,"履":0,"泰":1,"否":0,"同人":1,"大有":1,"謙":0,"豫":0,"隨":1,"蠱":0,"觀":0,"噬嗑":1,"賁":0,"剝":0,"復":1,"大畜":0,"大過":0,"坎":0,"離":0,"咸":1,"遯":1,"大壯":0,"晉":1,"明夷":0,"蹇":0,"益":1,"夬":1,"萃":1,"升":1,"困":0,"井":1,"革":1,"鼎":1,"震":0,"艮":1,"歸妹":0,"豐":1,"旅":0,"巽":0,"兌":1,"渙":1,"節":1,"中孚":1,"小過":0,"既濟":1,"未濟":0};
 function checks(){
  const k=+$("carea").value;
  const {t, hexes}=currentTypeData();
  $("ctitle").textContent=`處境自測（${t+1} 型 ${TYPES[t]}）`;
- $("cdesc").textContent=`不抽卦，改用最近兩週實際發生的事，推估比較像 ${t+1} 型（${TYPES[t]}）路線中的哪一卦（共 ${hexes.length*2} 題，涵蓋 ${hexes.length} 卦的內在念頭與外在行為）。勾選內容不會儲存。`;
+ $("cdesc").textContent=`不抽卦，改用最近兩週實際發生的事，推估比較像 ${t+1} 型（${TYPES[t]}）路線中的哪一卦（共 ${hexes.length*2} 題，其中金色 ${hexes.length} 題為核心判卦問題）。勾選內容不會儲存。`;
  const len=hexes.length;
  let idx=0;
  $("checks").innerHTML=[0,1].flatMap(j=>hexes.map((_,i)=>{
   const h=(i*3+j*5)%len;
   const name=hexes[h];
   const no=String(++idx).padStart(2,"0");
-  return `<label class="ck"><input type="checkbox" value="${h}"><span class="ck-no">${no}</span><span>${fmtScen(SCEN[name][k][j])}</span></label>`;
+  const isCore=(CORE_J[name]??0)===j;
+  return `<label class="ck${isCore?" ck-core":""}"><input type="checkbox" value="${h}"><span class="ck-no">${no}</span><span>${isCore?'<span class="core-tag">核心</span>':""}${fmtScen(SCEN[name][k][j])}</span></label>`;
  })).join("");
  $("cresult").innerHTML="";
  $("cstale").style.display="none";
@@ -465,7 +473,7 @@ const list=a=>`<ul>${a.map(t=>`<li>${fmtScen(t)}</li>`).join("")}</ul>`;
 
 function extra(n,k){
  const {t, rows, hexes}=currentTypeData();
- const why=[...document.querySelectorAll("#checks input:checked")].filter(x=>hexes[+x.value]===n).map(x=>x.parentElement.lastElementChild.textContent);
+ const why=[...document.querySelectorAll("#checks input:checked")].filter(x=>hexes[+x.value]===n).map(x=>x.parentElement.lastElementChild.textContent.replace(/^核心/,""));
  const starts=rows.some(p=>p[0]===n), kind=starts?"起點卦":rows.some(p=>p[1]===n)?"慣性卦":"調整卦";
  const paths=rows.map((r,area)=>[r[0],r[1],r[3],area]).filter(p=>p.slice(0,3).includes(n));
  const route=paths.flatMap(([st,h,g,area])=>{
