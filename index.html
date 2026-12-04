@@ -22,6 +22,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 .yao{display:flex;gap:18%;height:12px}.yao i{flex:1;background:var(--fg)}
 .chg .yao i{background:var(--accent)}.chg{color:var(--accent)}
 select{font:inherit;width:100%;padding:8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px}
+option,optgroup{background:var(--card);color:var(--fg)}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:480px){.pick{grid-template-columns:1fr}}
 hr{border:0;border-top:1px solid var(--line);margin:28px 0}
@@ -155,8 +156,7 @@ const R=`蠱,艮,改到僵住、停在原地,升,接受微幅進步、穩步前�
 坎,困,越想越窄、陷入死胡同,比,靠近可信任的同路人;需,小畜,顧慮太多、施展不開,泰,鬆開緊繃、讓事情流動;需,夬,等到焦慮、急著攤牌,井,建立穩固可靠的做法;坎,師,全面備戰、防衛心重,渙,說出疑慮、把結化開
 豫,震,追新求刺激、容易跳開,坤,沉澱下來、踏實累積;兌,歸妹,一時衝動、倉促答應,節,為時間與花費設界線;豫,萃,什麼都攬、精力分散,小過,先做好眼前一件小事;兌,隨,跟著新鮮感漂移,履,守住分寸、履行承諾
 大壯,豐,版圖撐滿、卻容易過載,泰,剛柔並濟、讓氣流轉;乾,夬,立刻裁斷、缺乏緩衝,小畜,收一點力、留點餘地;大壯,夬,硬碰硬攤牌、傷和氣,大有,分享資源與功勞;乾,履,氣氛緊繃、如履虎冰,同人,平等對話、一起決定
-坤,剝,自己的重心漸漸流失,復,重新開機、找回起點;泰,需,太舒服就一路往後拖,升,每天只往前一小步;坤,比,附和團體、少表態,師,承擔一個清楚的角色;泰,明夷,把不滿藏進心底,大壯,溫和而清楚地說立場`.split("
-").map(l=>l.split(";").map(c=>c.split(",")));
+坤,剝,自己的重心漸漸流失,復,重新開機、找回起點;泰,需,太舒服就一路往後拖,升,每天只往前一小步;坤,比,附和團體、少表態,師,承擔一個清楚的角色;泰,明夷,把不滿藏進心底,大壯,溫和而清楚地說立場`.split(/\r?\n/).map(l=>l.split(";").map(c=>c.split(",")));
 function bitsOf(name){const n=N.indexOf(name)+1;for(let lo=0;lo<8;lo++){const up=KW[lo].indexOf(n);if(up>=0)return lo|up<<3}}
 const $=id=>document.getElementById(id);
 TYPES.forEach((t,i)=>$("type").add(new Option(`${i+1} 型 ${t}`,i)));
@@ -498,7 +498,32 @@ $("type2").onchange=()=>{syncType($("type2").value)};
 $("type3").onchange=()=>{syncType($("type3").value)};
 AREAS.forEach((_,k)=>$("q"+k).addEventListener("change",()=>{if($("q"+k).value){$("area").value=k;$("carea").value=k;route();detail();checks()}}));
 
+// 依內容性質上色：同一類項目顏色相同
+const KINDS=[[/^(本卦|起點|目前較像|一、|位置與路線)/,"now"],[/^之卦/,"next"],[/^(照慣性|二、|退回提醒)/,"habit"],[/^(調整後|三、|四、|本週一件事|可轉向)/,"adj"],[/^(你的問題|你的依據)/,"me"]];
+const kindOf=t=>(KINDS.find(x=>x[0].test(t))||[])[1];
+function paint(){
+ document.querySelectorAll("#out section,#route section,#cresult section").forEach(sec=>{
+  const f=sec.firstElementChild, k=f&&f.tagName==="P"&&kindOf(f.textContent);
+  if(!k)return;
+  sec.classList.add("k-"+k);
+  [f,sec.querySelector("h2"),sec.querySelector(".shift-tag")].forEach(e=>e&&e.classList.add("k-"+k));
+ });
+ document.querySelectorAll("#detail h3,#cresult h3").forEach(h=>{
+  const k=kindOf(h.textContent); if(!k)return;
+  for(let e=h;e&&(e===h||e.tagName!=="H3");e=e.nextElementSibling){
+   if(/^(九型理論|卦本身)/.test(e.textContent))break;
+   e.classList.add("k-"+k);
+  }
+ });
+ document.querySelectorAll("#cresult li").forEach(li=>{
+  const m=li.textContent.match(/（(慣性|調整)，/); if(m)li.classList.add(m[1]==="慣性"?"k-habit":"k-adj");
+ });
+}
+const mo=new MutationObserver(paint);
+["out","route","detail","cresult"].forEach(id=>mo.observe($(id),{childList:true,subtree:true}));
+
 // 初始化
 syncType("0");
+paint();
 </script>
 </html>
