@@ -5,7 +5,9 @@
 <style>body{margin:0}</style>
 <title>易經九型人格篇起卦器</title>
 <style>
-/* 單欄：問題與方法 → 起卦 → 本卦/之卦 */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+/* 單欄響應式：分頁導覽（抽爻起卦／九型路線／處境自測） */
 :root{
  --bg:#eef1ee;--card:#fbfcfb;--fg:#1c2a27;--mute:#556661;--line:#cbd5d1;--on:#fff;
  --now:#124ea3;--next:#00636e;--habit:#9e3f00;--adj:#1f6116;--me:#5e2e9d;--accent:#a8241d;--core:#7d5b00;--core-b:#c99700;
@@ -24,26 +26,34 @@
  color-scheme:dark
 }
 body{background:var(--bg);color:var(--fg);font:16px/1.65 "Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:36rem;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:36rem;margin:auto;padding-block:20px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
 h1,h2{font-family:"Noto Serif TC",serif;margin:0;letter-spacing:.02em}
-h1{font-size:24px}h2{font-size:20px}
-p{color:var(--mute);margin:4px 0 16px}
-fieldset{border:0;padding:0;margin:0 0 12px;display:flex;gap:16px;flex-wrap:wrap}
-button{font:inherit;font-weight:700;background:var(--accent);color:var(--on);border:0;border-radius:6px;padding:10px 24px;cursor:pointer;width:100%}
-button.sub{font-weight:400;background:transparent;color:var(--mute);border:1px solid var(--line);padding:6px 14px;width:auto;font-size:14px}
-.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px;margin-top:20px}
+h1{font-size:23px}h2{font-size:20px}
+p{color:var(--mute);margin:4px 0 14px}
+fieldset{border:0;padding:0;margin:0 0 12px;display:flex;gap:10px;flex-wrap:wrap}
+fieldset label{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:var(--card);border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
+button{font:inherit;font-weight:700;background:var(--accent);color:var(--on);border:0;border-radius:6px;padding:10px 20px;cursor:pointer;width:100%}
+button.sub{font-weight:400;background:var(--card);color:var(--fg);border:1px solid var(--line);padding:6px 12px;width:auto;font-size:14px;border-radius:6px}
+button.sub:hover{border-color:var(--fg)}
+.theme-btn{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;width:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 16px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;position:sticky;top:6px;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tabs button{background:transparent;color:var(--mute);font-size:15px;padding:8px 6px;border-radius:7px;font-weight:700;border:0;transition:background .15s,color .15s}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on)}
+.panel[hidden]{display:none}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px;margin-top:16px}
 section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
 .row{display:grid;grid-template-columns:3em 1fr 3.5em;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}
 .yao{display:flex;gap:18%;height:12px}.yao i{flex:1;background:var(--fg)}
 .chg .yao i{background:var(--accent)}.chg{color:var(--accent);font-weight:700}
-select{font:inherit;width:100%;padding:8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;margin-top:4px}
+select,input[type="text"]{font:inherit;width:100%;padding:8px 10px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;margin-top:4px}
 option,optgroup{background:var(--card);color:var(--fg)}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:480px){.pick{grid-template-columns:1fr}}
-.pick label.is-picked{color:var(--me);font-weight:700}
-.pick label.is-picked select{border-color:var(--me);border-width:2px;color:var(--me)}
-hr{border:0;border-top:1px solid var(--line);margin:28px 0}
-h3{margin:16px 0 4px;font-size:17px;font-weight:700}
+.pick label.is-picked,.custom-q.is-picked{color:var(--me);font-weight:700}
+.pick label.is-picked select,.custom-q.is-picked input[type="text"]{border-color:var(--me);border-width:2px;color:var(--me)}
+.custom-q{display:block;margin-bottom:10px}
+h3{margin:14px 0 4px;font-size:16.5px;font-weight:700}
 dl{margin:0}dt{font-weight:700;margin-top:8px}dd{margin:0}
 .wx{font-size:14px;color:var(--fg);margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
 .el{display:inline-block;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 6px;margin:0 2px;font-weight:700}
@@ -51,73 +61,180 @@ dl{margin:0}dt{font-weight:700;margin-top:8px}dd{margin:0}
 .ck:has(input:checked){color:var(--me);border-color:var(--me);border-left-color:var(--me);background:color-mix(in srgb,var(--me) 8%,var(--card))}
 .ck.ck-core{color:var(--core);border-color:color-mix(in srgb,var(--core-b) 55%,var(--line));border-left-color:var(--core-b);background:color-mix(in srgb,var(--core-b) 9%,var(--card))}
 .ck.ck-core:has(input:checked){color:var(--me);border-color:var(--me);border-left-color:var(--core-b);background:color-mix(in srgb,var(--me) 8%,var(--card))}
-.core-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--core);border:1px solid var(--core-b);border-radius:4px;padding:0 5px;margin-right:4px;vertical-align:1px}
 .ck input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--me)}
 .ck-no{font-size:12px;color:inherit;opacity:.75;min-width:1.6em;margin-top:3px;font-variant-numeric:tabular-nums}
 .ck-k{display:inline-block;font-weight:700;color:inherit;margin-right:2px}
+.core-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--core);border:1px solid var(--core-b);border-radius:4px;padding:0 5px;margin-right:4px;vertical-align:1px}
+#checks.only-core .ck:not(.ck-core){display:none}
 ul,ol{margin:6px 0;padding-left:1.3em}
 
 /* 統一語意色系統：同一項目從標題、標籤到內文顏色完全一致 */
-.k-now{--k:var(--now)}.k-next{--k:var(--next)}.k-habit{--k:var(--habit)}.k-adj{--k:var(--adj)}.k-me{--k:var(--me)}.k-warn{--k:var(--accent)}
+.k-now{--k:var(--now)}.k-next{--k:var(--next)}.k-habit{--k:var(--habit)}.k-adj{--k:var(--adj)}.k-me{--k:var(--me)}.k-warn{--k:var(--accent)}.k-core{--k:var(--core)}
 [class*="k-"],[class*="k-"] :is(p,li,dt,dd,h2,h3,span,b,summary):not(.wx):not([class*="k-"]){color:var(--k)}
 section[class*="k-"]{border-color:var(--k);border-width:2px}
-.d-card{margin-top:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--k,var(--line)) 35%,var(--line));border-left:4px solid var(--k,var(--line));background:color-mix(in srgb,var(--k,transparent) 4%,var(--bg));border-radius:0 6px 6px 0}
+section.link-card{border:2px solid var(--me);grid-column:1/-1}
+.d-card{margin-top:12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--k,var(--line)) 35%,var(--line));border-left:4px solid var(--k,var(--line));background:color-mix(in srgb,var(--k,transparent) 4%,var(--bg));border-radius:0 6px 6px 0}
 .d-card h3{margin:0 0 6px;font-size:16px}
 .d-card p,.d-card li{margin:4px 0}
 .d-card .d-sub{font-size:14px;opacity:.9;margin-bottom:8px}
 .yaod{margin-top:8px;border-top:1px dashed color-mix(in srgb,var(--k,var(--line)) 45%,var(--line));padding-top:6px}
 .yaod summary{cursor:pointer;font-size:14px;font-weight:700;user-select:none;padding:4px 0}
 .yaod ul{margin:6px 0 2px;font-size:14px}
-.d-note{margin:18px 0 0;padding:10px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 6px 6px 0;font-size:13.5px;color:var(--mute)}
+.d-note{margin:16px 0 0;padding:10px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 6px 6px 0;font-size:13.5px;color:var(--mute)}
 .d-note p{margin:4px 0;color:var(--mute)}
 
-.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;font-size:13px;font-weight:700}
-.legend span{border:1.5px solid currentColor;border-radius:999px;padding:2px 10px;background:var(--card)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font-size:12.5px;font-weight:700}
+.legend span{border:1.5px solid currentColor;border-radius:999px;padding:1px 9px;background:var(--card)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px;font-size:14px;color:var(--mute)}
-.bar-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.bar-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.bar-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .core-hint{color:var(--core);font-weight:700;border:1px solid var(--core-b);background:color-mix(in srgb,var(--core-b) 12%,var(--card));border-radius:999px;padding:1px 10px;font-size:13px;white-space:nowrap}
+.core-toggle{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--core-b);border-radius:999px;font-size:13px;font-weight:700;color:var(--core);background:var(--card);cursor:pointer;user-select:none}
+.core-toggle input{margin:0;accent-color:var(--core-b)}
 .stale{background:var(--card);border:1.5px dashed var(--accent);color:var(--accent);font-weight:700;padding:8px 12px;border-radius:6px;font-size:14px;margin-top:12px;display:none}
 .shift-tag{font-size:14px;margin:4px 0 10px}
-footer{font-size:13px;color:var(--mute);margin-top:20px}
+.act-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.copy-btn{width:auto;background:var(--card);color:var(--me);border:1.5px solid var(--me);padding:7px 14px;font-size:14px;border-radius:6px}
+.copy-btn:hover{background:color-mix(in srgb,var(--me) 10%,var(--card))}
+.jump-btn{width:auto;background:transparent;color:var(--now);border:1px solid var(--now);padding:5px 11px;font-size:13px;border-radius:6px;margin-top:8px}
+.jump-btn:hover{background:color-mix(in srgb,var(--now) 10%,var(--card))}
+footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&family=Noto+Serif+TC:wght@700&display=swap">
 <main>
-<h1>易經九型人格篇起卦器</h1>
-<p>心裡想好一個問題，由下往上抽六爻。<br><span style="color:var(--accent)">從其中一個領域選一個想法，一次只能選一個，選了新的會自動清掉其他的。</span><br>不選任何想法直接起卦，會照舊顯示四個領域的詮釋。<br>四個選單的「專屬探索」分組會隨九型人格型號改變。</p>
-<div class="legend" aria-label="顏色說明"><span style="color:var(--now)">藍：現況／起點</span><span style="color:var(--next)">青：之卦走向</span><span style="color:var(--habit)">橘：慣性／留意</span><span style="color:var(--adj)">綠：調整／行動</span><span style="color:var(--me)">紫：你的問題與依據</span><span style="color:var(--accent)">紅：變爻／操作</span><span style="color:var(--core)">金：核心問題</span></div>
-<label style="display:block;margin-bottom:12px">九型人格型號<select id="type2"></select></label>
-<div class="pick" id="qs" style="margin-bottom:12px"></div>
-<div class="bar"><span id="qhint">未選特定問題（顯示四領域通用解讀）</span><button type="button" class="sub" id="clearQ">清除已選想法</button></div>
-<fieldset aria-label="起卦方法">
-<label><input type="radio" name="m" id="coin" value="coin" checked> 三枚銅錢</label>
-<label><input type="radio" name="m" id="yarrow" value="yarrow"> 蓍草機率</label>
-</fieldset>
-<button id="go">起卦</button>
-<div class="out" id="out" aria-live="polite"></div>
-<hr>
-<h2>九型卦象路線</h2>
-<p>上方三卡看「起點、自動慣性、刻意調整」的卦象對照與變動幅度；下方詳解看「爻變拆解與可做的小練習」。這是自我反思類比，未經驗證，不宜用來評斷他人。</p>
-<div class="pick">
-<label>型號<select id="type"></select></label>
-<label>領域<select id="area"></select></label>
+<div class="top-head">
+ <h1>易經九型人格篇起卦器</h1>
+ <button type="button" class="theme-btn" id="themeBtn" aria-label="切換淺色或深色主題">🌓 自動</button>
 </div>
-<div class="out" id="route" aria-live="polite"></div>
-<section id="detail" style="margin-top:12px"></section>
-<hr>
-<h2 id="ctitle">處境自測（1～9 型通用版）</h2>
-<p id="cdesc">不抽卦，改用最近兩週實際發生的事，推估比較像該型路線中的哪一卦。勾選內容不會儲存。</p>
-<div class="pick">
-<label>型號<select id="type3"></select></label>
-<label>領域<select id="carea"></select></label>
+<div class="legend" aria-label="顏色說明">
+ <span style="color:var(--now)">藍：現況／起點</span>
+ <span style="color:var(--next)">青：之卦走向</span>
+ <span style="color:var(--habit)">橘：慣性／留意</span>
+ <span style="color:var(--adj)">綠：調整／行動</span>
+ <span style="color:var(--me)">紫：你的問題與依據</span>
+ <span style="color:var(--accent)">紅：變爻／操作</span>
+ <span style="color:var(--core)">金：核心問題</span>
 </div>
-<div class="bar"><div class="bar-info"><span id="ccount">已勾選 0 項（建議勾選 4～8 項）</span><span class="core-hint">金色問題是核心問題</span></div><button type="button" class="sub" id="clearC">清除勾選</button></div>
-<div id="checks" style="margin:8px 0 12px"></div>
-<button id="judge">看看比較像哪一卦</button>
-<div class="stale" id="cstale">勾選項目已變更，請點擊上方「看看比較像哪一卦」更新分析結果。</div>
-<div class="out" id="cresult" aria-live="polite"></div>
+<nav class="tabs" role="tablist" aria-label="功能分頁">
+ <button type="button" role="tab" data-tab="cast" aria-selected="true" aria-controls="panel-cast">抽爻起卦</button>
+ <button type="button" role="tab" data-tab="route" aria-selected="false" aria-controls="panel-route">九型路線</button>
+ <button type="button" role="tab" data-tab="test" aria-selected="false" aria-controls="panel-test">處境自測</button>
+</nav>
+
+<div id="panel-cast" class="panel" role="tabpanel">
+ <p>心裡想好一個問題，由下往上抽六爻。<span style="color:var(--accent)">可從四個領域任選一題（一次限選一題），或直接自行輸入問題</span>；不選不填直接起卦，會顯示四領域通用解讀，並同步對照你所選的九型人格視角。</p>
+ <label style="display:block;margin-bottom:12px">九型人格型號（與其他分頁同步）<select id="type2"></select></label>
+ <div class="pick" id="qs" style="margin-bottom:10px"></div>
+ <label class="custom-q" id="customQWrap">或自行輸入想問的問題（選填，輸入後會自動清除上方下拉選項）<input type="text" id="customQ" placeholder="例如：我該接下這個新專案嗎？" maxlength="80"></label>
+ <div class="bar"><span id="qhint">未選特定問題（顯示四領域通用解讀）</span><button type="button" class="sub" id="clearQ">清除問題</button></div>
+ <fieldset aria-label="起卦方法">
+  <label><input type="radio" name="m" id="coin" value="coin" checked> 三枚銅錢</label>
+  <label><input type="radio" name="m" id="yarrow" value="yarrow"> 蓍草機率</label>
+ </fieldset>
+ <button type="button" id="go">起卦</button>
+ <div class="out" id="out" aria-live="polite"></div>
+</div>
+
+<div id="panel-route" class="panel" role="tabpanel" hidden>
+ <h2>九型卦象路線</h2>
+ <p>上方三卡看「起點、自動慣性、刻意調整」的卦象對照與變動幅度；下方詳解看「爻變拆解與可做的小練習」。這是自我反思類比，未經驗證，不宜用來評斷他人。</p>
+ <div class="pick">
+  <label>型號<select id="type"></select></label>
+  <label>領域<select id="area"></select></label>
+ </div>
+ <div class="out" id="route" aria-live="polite"></div>
+ <section id="detail" style="margin-top:12px"></section>
+</div>
+
+<div id="panel-test" class="panel" role="tabpanel" hidden>
+ <h2 id="ctitle">處境自測（1～9 型通用版）</h2>
+ <p id="cdesc">不抽卦，改用最近兩週實際發生的事，推估比較像該型路線中的哪一卦。勾選內容不會儲存。</p>
+ <div class="pick">
+  <label>型號<select id="type3"></select></label>
+  <label>領域<select id="carea"></select></label>
+ </div>
+ <div class="bar">
+  <div class="bar-info"><span id="ccount">已勾選 0 項（建議勾選 4～8 項）</span><span class="core-hint">金色問題是核心問題</span></div>
+  <div class="bar-acts">
+   <label class="core-toggle"><input type="checkbox" id="onlyCore"> 只看核心題</label>
+   <button type="button" class="sub" id="clearC">清除勾選</button>
+  </div>
+ </div>
+ <div id="checks" style="margin:8px 0 12px"></div>
+ <button type="button" id="judge">看看比較像哪一卦</button>
+ <div class="stale" id="cstale">勾選項目已變更，請點擊上方按鈕更新分析結果。</div>
+ <div class="out" id="cresult" aria-live="polite"></div>
+</div>
+
 <footer>紅色為變爻（老陰、老陽），之卦是變爻陰陽反轉的結果。結果為隨機抽樣，僅供娛樂與反思，不具預測力。陰陽五行以下卦為內、上卦為外解讀，不同於梅花易數的體用法。詮釋是依卦義做的現代解讀，不含卦辭、爻辭；若關係中有暴力或安全疑慮，請直接求助。</footer>
 </main>
 <script>
+const $=id=>document.getElementById(id);
+const escHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// 1. 深淺色手動切換（自動／淺色／深色）
+const THEME_MODES=["auto","light","dark"];
+const THEME_LABELS={auto:"🌓 自動",light:"☀️ 淺色",dark:"🌙 深色"};
+let curTheme="auto";
+try{const saved=localStorage.getItem("iching_theme");if(THEME_MODES.includes(saved))curTheme=saved}catch(e){}
+function applyTheme(mode){
+ curTheme=mode;
+ if(mode==="auto")document.documentElement.removeAttribute("data-theme");
+ else document.documentElement.setAttribute("data-theme",mode);
+ $("themeBtn").textContent=THEME_LABELS[mode];
+ try{localStorage.setItem("iching_theme",mode)}catch(e){}
+}
+$("themeBtn").onclick=()=>{
+ const next=THEME_MODES[(THEME_MODES.indexOf(curTheme)+1)%THEME_MODES.length];
+ applyTheme(next);
+};
+applyTheme(curTheme);
+
+// 2. 分頁導覽切換
+function switchTab(name){
+ document.querySelectorAll('.tabs [role="tab"]').forEach(btn=>{
+  const on=btn.dataset.tab===name;
+  btn.setAttribute("aria-selected",on?"true":"false");
+ });
+ ["cast","route","test"].forEach(p=>{$("panel-"+p).hidden=p!==name});
+}
+document.querySelectorAll('.tabs [role="tab"]').forEach(btn=>{
+ btn.onclick=()=>switchTab(btn.dataset.tab);
+});
+
+// 3. 通用剪貼簿複製（支援本機與嵌入環境）
+const SUMMARIES={cast:"",route:"",test:""};
+function copySummary(btn,key){
+ const text=SUMMARIES[key]||"";
+ if(!text)return;
+ const done=()=>{
+  const orig=btn.dataset.orig||btn.textContent;
+  btn.dataset.orig=orig;
+  btn.textContent="✓ 已複製到剪貼簿";
+  setTimeout(()=>{btn.textContent=orig},1800);
+ };
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+ }else fallbackCopy(text,done);
+}
+function fallbackCopy(text,cb){
+ const ta=document.createElement("textarea");
+ ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+ document.body.appendChild(ta);ta.select();
+ try{document.execCommand("copy");cb()}catch(e){}
+ ta.remove();
+}
+document.addEventListener("click",e=>{
+ const cp=e.target.closest("[data-copy]");
+ if(cp){copySummary(cp,cp.dataset.copy);return}
+ const jp=e.target.closest("[data-jump-area]");
+ if(jp){
+  syncArea(jp.dataset.jumpArea);
+  switchTab("route");
+  document.querySelector(".tabs").scrollIntoView({behavior:"smooth",block:"start"});
+ }
+});
+
 // 卦序索引：下卦、上卦皆以「初爻為最低位」編碼 0..7
 const T=["坤","震","坎","兌","艮","離","巽","乾"], S=["地","雷","水","澤","山","火","風","天"];
 // KW[下][上]
@@ -131,11 +248,11 @@ const KW=[
 [46,32,48,28,18,50,57,44],
 [11,34,5,43,26,14,9,1]];
 const N="乾 坤 屯 蒙 需 訟 師 比 小畜 履 泰 否 同人 大有 謙 豫 隨 蠱 臨 觀 噬嗑 賁 剝 復 无妄 大畜 頤 大過 坎 離 咸 恆 遯 大壯 晉 明夷 家人 睽 蹇 解 損 益 夬 姤 萃 升 困 井 革 鼎 震 艮 漸 歸妹 豐 旅 巽 兌 渙 節 中孚 小過 既濟 未濟".split(" ");
-const W={coin:[2,6,6,2],yarrow:[1,5,7,3]}; // 6,7,8,9（/16）
+const W={coin:[2,6,6,2],yarrow:[1,5,7,3]};
 // 依卦序 1..64：[主題, 生命, 生活, 職場, 婚姻]
 const I=[["主動開創","精力與志向正旺的階段，適合立大目標，也要提防過度自信。","開始運動、進修等自我要求高的計畫，重點是持續。","升任主管、創業、帶領專案。敢扛責任，但別獨斷。","兩人都強勢，容易爭主導權。需要分工，也要有人願意讓。"],["承載配合","沉澱、累積、支持他人的階段，成果來得慢而穩。","照顧家人、整理環境、打基本功。","擔任幕僚或執行角色。把事做實，勝過搶先表現。","包容與陪伴是力量，但付出要被看見，不能單方面犧牲。"],["起步艱難","剛換跑道或人生新階段，混亂是正常的。","搬家、育兒初期，事情一起湧上來。","新創或新部門草創。先找幫手、定優先順序，不急著擴張。","新婚磨合期。先建立基本默契，再談長遠規畫。"],["啟蒙學習","對方向懵懂，需要老師或榜樣。","學新技能、教養孩子。肯問比裝懂重要。","新人受訓或指導新人。要有耐心，也要有規矩。","還不懂彼此的期待。直接問，少猜測。"],["等待時機","條件未齊，等待期間養好自己。","等考試放榜、等檢查結果、等房屋交屋。照常吃睡。","等預算、等升遷、等客戶回覆。備妥方案，不催逼。","對方還沒準備好結婚或生子。給時間，同時約定何時再談。"],["爭執對立","價值觀衝突浮上檯面，需要分辨哪些值得爭。","鄰里、消費、租屋糾紛。留紀錄，優先調解。","功勞歸屬、合約爭議。講證據，見好就收。","爭對錯讓感情受損。先停火，必要時找第三方協助。"],["組織作戰","面對硬仗，需要紀律和長期部署。","辦大型活動、全家應對突發事件。要有人統籌。","帶團隊攻目標。規則清楚、指揮單一、賞罰公平。","一起面對房貸或照護長輩。是隊友，不是上下屬。"],["親近結盟","尋找歸屬與同路人。","加入社團、經營社區與朋友圈。","選對主管與合作夥伴，早點表態合作。","親密與信任升溫的時期。靠近要真誠，別只為怕孤單。"],["小有積蓄","力量還不夠大，先小步累積。","存錢、養習慣，暫時受些限制。","提案卡關、資源有限。先做小成果換取信任。","小摩擦如密雲不雨。把悶著的話溫和說開。"],["謹慎行事","走在有風險的路上，分寸決定結果。","開車、簽約、與難相處的人往來，守禮守規。","向強勢主管或大客戶進言。態度恭敬，立場清楚。","碰觸敏感話題或姻親關係時，注意語氣與界線。"],["通達順暢","內外協調的好時期，記得居安思危。","身心與家務都順，適合完成想做的事。","上下溝通良好，推動改革正是時候。","彼此願意交流、和樂。趁關係好時處理舊問題。"],["閉塞不通","低潮期，努力暫時得不到回應。","計畫接連受阻。收斂開支，保存體力。","上下脫節、小圈子當道。守住原則，另做準備。","冷戰、各過各的。從一件小事重啟對話。"],["志同道合","找到共同理想的群體。","志工、共學、合購等公開合作。","跨部門協作。目標公開，避免只照顧自己人。","有共同目標的伴侶關係，也要容許彼此不同。"],["豐收富足","資源與能力俱足，宜分享並保持謙虛。","收入或成果增加，做好管理。","業績亮眼、掌握大資源。歸功團隊，防人眼紅。","物質穩定時，別讓忙碌取代相處。"],["謙遜有終","實力藏於內，低姿態反而走得遠。","受稱讚時不張揚，遇事肯請教。","做出成績但不邀功。謙虛不等於放棄應得的權益。","願意先道歉、欣賞對方的付出。"],["歡愉預備","熱情高漲，要防安逸鬆懈。","旅行、慶祝、娛樂，事先安排更盡興。","士氣高時啟動行動，同時備好應變方案。","一起製造樂趣。別只在開心時才在一起。"],["順勢跟隨","環境改變，跟著調整比硬撐好。","配合家人作息、接受新潮流。","換主管、換策略。跟對人，守住底線。","輪流遷就彼此，不要永遠是同一人跟隨。"],["整治積弊","回頭處理原生家庭或長年習慣的問題。","大掃除、修繕、清債務。","接手爛攤子。先查根因，再分步改。","舊帳與累積的怨需要清理，可考慮諮商。"],["親臨關照","成長上升期，好機會正在靠近，要把握。","多陪孩子、親自參與。","走進現場帶人。趁勢擴展，預想景氣反轉。","主動關心，用陪伴代替指揮。"],["觀察省思","停下來看清全局，也看看自己給人的樣子。","旅行見聞、靜坐、旁聽。","先調查再表態。主管的身教被眾人看著。","觀察相處模式，想想自己扮演的角色。"],["咬破障礙","有一個卡住的東西必須正面解決。","處理拖欠、違約、壞習慣。","查弊、立規、解決阻撓者。依制度辦理。","隔閡要攤開談清楚，對事不對人。"],["修飾文采","注重形象與品味，勿忘內涵。","裝潢、穿搭、辦典禮。","簡報、品牌包裝。好看之外要有實據。","儀式感能添情趣，但撐不起全部。"],["剝落衰退","舊的支撐逐漸瓦解，宜守不宜攻。","體力、財務下滑，先止損。","組織縮編、支持者流失。保存實力，更新履歷。","信任一點點流失。及早正視，從基礎修補。"],["回歸重生","谷底後轉機出現，回到初心。","病後恢復、重拾舊興趣，循序漸進。","回任、重啟停擺的案子。","和好、重新約會。改變要有行動。"],["真實無妄","順著本心做事，不存僥倖；意外仍可能發生。","不貪便宜，不聽投機消息。","照實報告、照規矩做。遇無妄之災先冷靜澄清。","坦白相待，別設局試探對方。"],["厚積實力","深造與蓄能的好時期。","讀書、儲蓄、鍛鍊。","培養人才與技術，先忍住不出手。","累積共同資產與信任，為大事做準備。"],["養身養心","檢視自己吸收什麼、說出什麼。","飲食、睡眠、資訊攝取。","薪酬與培育是否養得住人，慎言。","彼此是否在情感上互相滋養。"],["負荷過重","非常時期，棟樑快撐不住。","工作與照護蠟燭兩頭燒，必須求援。","超載專案。減範圍、加人手，或果斷撤出。","一人扛全部。重新分配，別等垮掉。"],["重重險阻","困難接連而來，靠信心與步步為營。","同時遇上財務與健康壓力，尋求專業協助。","危機連環。先處理最急的，不冒險翻本。","共度難關，保持誠實聯繫。"],["光明依附","看清事理，也要找到可依靠的根基。","學習、創作、公開發表。","曝光度高。依附好平台，避免急躁。","熱情明亮但需要燃料，持續經營。"],["心意相感","被某人某事打動。","結識新朋友，直覺敏銳。","以同理心談判、服務客戶。","吸引與默契。放下成見，才感受得到對方。"],["持之以恆","長期志業，穩定中仍需調整。","固定作息與習慣。","深耕專業，不頻頻轉向，也不僵化。","長久關係靠日常承諾與一起更新。"],["適時退避","退一步是策略，不是認輸。","遠離耗損你的人與事。","局勢不利時低調或轉職，好好交接。","爭吵升高時先離開現場，並說明何時回來談。"],["氣勢強盛","力量大，考驗在節制。","體能好、衝勁足，防受傷與衝動消費。","佔上風時不硬壓人，依理而行。","別用嗓門或經濟優勢逼對方。"],["上升進展","才能被看見。","成績進步、得到肯定。","升遷、受賞識。主動呈現成果。","關係向前一步，兼顧雙方的發展。"],["光明受傷","處境黑暗，收斂光芒、保護自己。","不被理解時，先穩住身心。","主管昏庸或環境不公。低調蒐證，找出路。","一方壓抑受傷。需要說出來並找支持；有傷害就先求安全。"],["齊家分工","回到家庭責任與身教。","家務分配、家庭規矩。","團隊像家一樣，角色清楚、公私分明。","各盡其責、言行一致。分工依能力協議，不必依性別。"],["意見乖違","與周遭格格不入。","和親友觀念不同，求同存異。","部門對立。先做小範圍合作。","同床異夢感。找仍共通的事，接受差異。"],["寸步難行","前有險、後有山，宜繞道與反省。","行程或計畫受阻，改期。","硬推會失敗。找貴人、換路線。","遇到僵局，向信任的長輩或諮商師求助。"],["解除困難","壓力鬆開，重新出發。","還清款項、病情好轉、誤會冰釋。","危機解除後快速收尾，不追究小過。","原諒與放下，別再翻舊帳。"],["減損取捨","少即是多，有捨才能成。","斷捨離、節約、戒癮。","砍支出、聚焦核心。","各讓一些個人時間或偏好，讓關係受益。"],["增益成長","得到助力，宜行善與改過。","進修、健身見效。","擴張投資、照顧員工。把握窗口期。","互相成就，一方成長帶動另一方。"],["果決裁斷","該做的決定不能再拖。","戒除壞習慣、結束有害往來。","公開處理問題，講清理由，避免情緒化。","重大分歧要明確表態，語氣仍可溫和。"],["不期而遇","突然出現的人或事，先辨好壞。","偶遇、突發誘惑。","意外邀約、挖角。查清楚再答應。","外界吸引可能介入，守好界線並坦誠。"],["聚集匯合","人氣與資源聚攏。","家族聚會、社群活動，注意安全。","招募、大會、募資。需要明確的凝聚核心。","兩邊家庭相聚，事前講好分寸。"],["步步高升","像樹木生長，穩穩向上。","持續練習帶來進步。","按部就班晉升，多向前輩請益。","關係穩定加深，一起設下一個目標。"],["受困匱乏","有志難伸，考驗心性。","手頭緊、倦怠。向可信的人開口。","資源枯竭、說話沒人信。少辯多做，守住健康。","經濟或情緒匱乏，共同面對、不互相指責。"],["滋養根本","回到內在泉源，持續修整。","照顧基本健康與社區資源。","完善制度與知識庫，讓人人取用。","感情像井水，要常打理才清澈。"],["變革更新","到了脫胎換骨的時候。","徹底改作息、換環境。","組織改造。時機成熟、先取得信任再動。","舊相處規則不適用，重新協議。"],["確立新局","變革後建立新身分。","烹飪、置家、安頓。","接任要職、建新制度。量力任事、用對人。","組建穩定的家，兼顧彼此、經濟與分工。"],["震動驚醒","突發事件讓人警醒。","意外、地震、壞消息。先穩住，再檢查。","政策或市場急變。鎮定應對，事後補漏洞。","一次大衝擊，可能成為重新珍惜的起點。"],["適可而止","學會停下來。","休息、冥想、停止過度思慮。","守好本分，暫緩擴張。","給彼此空間，但要說清楚，不是冷處理。"],["循序漸進","成熟需要過程。","復健、學語言。","按程序累積資歷。","傳統上象徵按禮成婚。感情宜一步步推進。"],["名分不正","衝動之下進入不理想的位置。","倉促決定後才發現條件不利。","職稱權責不清。簽約前講明白。","因衝動或壓力結合要多想；確認雙方期待與地位平等。"],["盛大豐滿","高峰期，也是轉折前夕。","事情多采多姿，防忙亂。","業務鼎盛。趁勢決斷，預留退路。","熱鬧之中留一點兩人時光。"],["旅途在外","漂泊過渡，身分未定。","出差、旅居、搬遷，低調有禮。","外派、接案、新環境。尊重當地規矩。","遠距或聚少離多，固定聯絡、約定歸期。"],["柔順滲透","影響力來自持續而溫和的作用。","慢慢改變習慣。","反覆溝通推動政策，但不要猶豫不決。","柔軟表達比正面衝撞有效，仍要說出真正想法。"],["喜悅交流","分享帶來快樂。","聚餐、聊天、學習討論。","業務、公關、教學。避免只說好聽話。","多笑、多讚美，快樂要真誠。"],["渙散化解","打破封閉，重新凝聚。","紓壓、出外走走。","人心離散。重申共同願景。","消解心結；若漸行漸遠，安排固定相處。"],["節制有度","設定界限才能長久。","控制預算、飲食、螢幕時間。","訂規範與排程，不苛刻到做不到。","約定花費、家務與個人空間。"],["誠信感通","真誠是最大的資本。","守約，對寵物與家人也一樣。","靠信用談成合作。","互信是核心，言出必行。"],["小事略過","宜做小事、低飛，不圖大舉。","多檢查細節，寧可節儉謙恭一些。","守成、修小錯，不做大賭注。","小地方多體貼，小過失別放大。"],["大功告成","階段完成，最怕鬆懈。","事情辦妥後做好維護。","專案結案。盯緊交接與售後。","成家安定後仍要用心，不把對方視為理所當然。"],["尚未完成","結束也是開始，仍有可能性。","差最後一步，細心收尾。","案子未定。各就各位，謹慎過渡。","問題還在處理中，保持耐心與希望。"]];
 function explain(bits,hint){const r=I[KW[bits&7][bits>>3]-1];
- return `<h3>${r[0]}</h3><p>${hint}</p><dl>`+AREAS.map((k,i)=>asked&&asked.k!==i?"":`<dt>${k}</dt><dd>${r[i+1]}</dd>`).join("")+"</dl>"}
+ return `<h3>${r[0]}</h3><p>${hint}</p><dl>`+AREAS.map((k,i)=>asked&&asked.k>=0&&asked.k!==i?"":`<dt>${k}</dt><dd>${r[i+1]}</dd>`).join("")+"</dl>"}
 
 // 通用問題（順序：生命、生活、職場、婚姻；前 10 題為「方向與重大抉擇」，後 11 題為「日常狀態與關係互動」）
 const Q=[
@@ -145,53 +262,66 @@ const Q=[
  ["我們現階段適合走入婚姻嗎？","我們對未來的藍圖與期待一致嗎？","現在適合一起討論生育計畫嗎？","這段關係是否需要尋求專業伴侶諮商？","面對分開或留下的抉擇，我該怎麼看？","單身的我，現在該如何看待感情與緣分？","我該怎麼和對方談錢，才不會傷感情？","家務與照顧分工，該怎麼協調才公平？","怎麼處理婆媳或雙方原生家庭的界線？","育兒觀念出現分歧時，該怎麼溝通？","該怎麼做，才能改善我們之間的溝通？","最近的冷戰與僵局，該由誰先破冰？","怎麼做才能讓平淡的感情重新升溫？","我們反覆爭吵的背後，真正卡住的是什麼？","信任受損之後，我們該怎麼一步步重建？","遠距離的相處，要怎麼維繫彼此的連結？","我該怎麼溫和而清楚地說出自己的需要？","怎麼在忙碌工作與家庭陪伴之間取得平衡？","在這段關係裡，我是不是太常忽略自己了？","當對方壓力很大時，我該怎麼陪伴與支持？","面對第三者或外界誘惑的疑慮，該怎麼處理？"]
 ];
 const AREAS=["生命","生活","職場","婚姻"];
-let asked=null; // {k:領域, q:問題}
+let asked=null; // {k:領域(-1表自訂), q:問題}
 function updateQHint(){
- const k=AREAS.findIndex((_,j)=>document.getElementById("q"+j).value);
+ const k=AREAS.findIndex((_,j)=>$("q"+j).value);
+ const custom=$("customQ").value.trim();
  AREAS.forEach((_,j)=>{
-  const sel=document.getElementById("q"+j);
-  if(sel&&sel.parentElement)sel.parentElement.classList.toggle("is-picked",j===k);
+  const sel=$("q"+j);
+  if(sel&&sel.parentElement)sel.parentElement.classList.toggle("is-picked",j===k&&!custom);
  });
- const hint=document.getElementById("qhint");
- hint.className=k<0?"":"k-me";
- hint.style.fontWeight=k<0?"":"700";
- hint.textContent=k<0?"未選特定問題（顯示四領域通用解讀）":`已鎖定【${AREAS[k]}】領域單一問題`;
+ $("customQWrap").classList.toggle("is-picked",Boolean(custom));
+ const hint=$("qhint");
+ if(custom){
+  hint.className="k-me";hint.style.fontWeight="700";
+  hint.textContent="已鎖定【自訂提問】（顯示四領域通用解讀與九型對照）";
+ }else if(k>=0){
+  hint.className="k-me";hint.style.fontWeight="700";
+  hint.textContent=`已鎖定【${AREAS[k]}】領域單一問題`;
+ }else{
+  hint.className="";hint.style.fontWeight="";
+  hint.textContent="未選特定問題（顯示四領域通用解讀）";
+ }
 }
 AREAS.forEach((a,k)=>{const l=document.createElement("label");l.textContent=a;const el=document.createElement("select");el.id="q"+k;
  el.add(new Option("請選擇反思問題（可不選）",""));
- el.onchange=()=>{AREAS.forEach((_,j)=>{if(j!==k)document.getElementById("q"+j).value=""});document.getElementById("out").innerHTML="";updateQHint()};
- l.appendChild(el);document.getElementById("qs").appendChild(l)});
-document.getElementById("clearQ").onclick=()=>{AREAS.forEach((_,j)=>{document.getElementById("q"+j).value=""});document.getElementById("out").innerHTML="";updateQHint()};
+ el.onchange=()=>{AREAS.forEach((_,j)=>{if(j!==k)$("q"+j).value=""});$("customQ").value="";$("out").innerHTML="";updateQHint()};
+ l.appendChild(el);$("qs").appendChild(l)});
+$("customQ").addEventListener("input",()=>{
+ if($("customQ").value.trim())AREAS.forEach((_,j)=>{$("q"+j).value=""});
+ $("out").innerHTML="";
+ updateQHint();
+});
+$("clearQ").onclick=()=>{AREAS.forEach((_,j)=>{$("q"+j).value=""});$("customQ").value="";$("out").innerHTML="";updateQHint()};
 
 function draw(m){let r=crypto.getRandomValues(new Uint8Array(1))[0]%16,i=0;while(r>=W[m][i])r-=W[m][i++];return 6+i}
 // 八卦五行（順序同 T：坤震坎兌艮離巽乾）；相生順序：木火土金水
 const WX="土木水金土火木金".split("");
 const el=x=>`<span class="el" style="--c:var(--w${x})">${x}</span>`;
-function wuxing(bits){
+function wuxingInfo(bits){
  const lo=WX[bits&7], up=WX[bits>>3], d=("木火土金水".indexOf(lo)-"木火土金水".indexOf(up)+5)%5;
  const [name,text]=[["比和","內外一致，也可能過度"],["外生內","環境支持你"],["外剋內","感到壓力"],["內剋外","想掌控局面，要費力"],["內生外","你在付出、消耗"]][d];
  const n=[0,1,2,3,4,5].filter(i=>bits>>i&1).length;
  const yy=n>3?"偏向行動，留意過度":n<3?"偏向等待與配合，留意停滯":"行動與配合均衡";
- return `<p class="wx">陽 ${n}・陰 ${6-n}：${yy}<br>上卦${el(up)}、下卦${el(lo)}・<b>${name}</b>：${text}</p>`;
+ return {lo,up,name,text,n,yy};
+}
+function wuxing(bits){
+ const w=wuxingInfo(bits);
+ return `<p class="wx">陽 ${w.n}・陰 ${6-w.n}：${w.yy}<br>上卦${el(w.up)}、下卦${el(w.lo)}・<b>${w.name}</b>：${w.text}</p>`;
+}
+function hexFullName(bits){
+ const lo=bits&7,up=bits>>3,n=KW[lo][up];
+ return {lo,up,n,short:N[n-1],full:lo===up?T[lo]+"為"+S[lo]:S[up]+S[lo]+N[n-1]};
 }
 function card(label,bits,vals,subtitle,shiftNote){
- const lo=bits&7,up=bits>>3,n=KW[lo][up];
- const full=lo===up?T[lo]+"為"+S[lo]:S[up]+S[lo]+N[n-1];
- let h=`<section><p>${label}・第 ${n} 卦</p><h2>${full}</h2><p>上${T[up]}下${T[lo]}</p>`;
+ const f=hexFullName(bits);
+ let h=`<section><p>${label}・第 ${f.n} 卦</p><h2>${f.full}</h2><p>上${T[f.up]}下${T[f.lo]}</p>`;
  if(subtitle)h+=`<p class="shift-tag"><b>${subtitle}</b></p>`;
  for(let i=5;i>=0;i--){const yang=bits>>i&1,v=vals&&vals[i],c=v===6||v===9||v==="x";
   h+=`<div class="row${c?" chg":""}"><span>${["初","二","三","四","五","上"][i]}爻</span><span class="yao"><i></i>${yang?"":"<i></i>"}</span><span>${v?{6:"老陰",7:"少陽",8:"少陰",9:"老陽",x:"已變"}[v]:""}</span></div>`}
  if(shiftNote)h+=`<p class="wx ${shiftNote.startsWith("相較起點")?"k-next":""}">${shiftNote}</p>`;
  return h+wuxing(bits)+"</section>";
 }
-function cast(){
- const k=AREAS.findIndex((_,j)=>document.getElementById("q"+j).value);
- asked=k<0?null:{k,q:document.getElementById("q"+k).value};
- const m=document.querySelector("[name=m]:checked").value, v=[...Array(6)].map(()=>draw(m));
- let a=0,x=0;v.forEach((y,i)=>{if(y%2)a|=1<<i;if(y===6||y===9)x|=1<<i});
- document.getElementById("out").innerHTML=(asked?`<section style="grid-column:1/-1"><p>你的問題・${AREAS[asked.k]}</p><h2>${asked.q}</h2></section>`:"")+card("本卦",a,v).replace("</section>",explain(a,"本卦：看目前的處境。")+"</section>")+(x?card("之卦",a^x).replace("</section>",explain(a^x,"之卦：看可能的走向。")+"</section>"):`<section class="k-now"><p class="k-now">無變爻・守本卦</p><h2 class="k-now">局勢相對穩定</h2><p>目前沒有變爻，重點先看本卦的當下狀態與應對。</p></section>`);
-}
-document.getElementById("go").onclick=cast;
 
 // 每型依序：生命、生活、職場、婚姻；[起點, 慣性卦, 精簡慣性句, 調整卦, 精簡調整句]
 const TYPES="完美型 助人型 成就型 自我型 觀察型 忠誠型 熱情型 挑戰型 和平型".split(" ");
@@ -204,13 +334,127 @@ const R=`蠱,艮,改到僵住、停在原地,升,接受微幅進步、穩步前�
 豫,震,追新求刺激、容易跳開,坤,沉澱下來、踏實累積;兌,歸妹,一時衝動、倉促答應,節,為時間與花費設界線;豫,萃,什麼都攬、精力分散,小過,先做好眼前一件小事;兌,隨,跟著新鮮感漂移,履,守住分寸、履行承諾
 大壯,豐,版圖撐滿、卻容易過載,泰,剛柔並濟、讓氣流轉;乾,夬,立刻裁斷、缺乏緩衝,小畜,收一點力、留點餘地;大壯,夬,硬碰硬攤牌、傷和氣,大有,分享資源與功勞;乾,履,氣氛緊繃、如履薄冰,同人,平等對話、一起決定
 坤,剝,自己的重心漸漸流失,復,重新開機、找回起點;泰,需,太舒服就一路往後拖,升,每天只往前一小步;坤,比,附和團體、少表態,師,承擔一個清楚的角色;泰,明夷,把不滿藏進心底,大壯,溫和而清楚地說立場`.split(/\r?\n/).map(l=>l.split(";").map(c=>c.split(",")));
+const CENTERS=[
+ ["腹中心（本能）","重視原則與秩序，留意標準拉太高導致緊繃或僵住"],
+ ["心中心（情感）","重視關係與被需要，留意先顧別人而耗盡自己"],
+ ["心中心（情感）","重視目標與成就，留意把外在成果當成全部價值"],
+ ["心中心（情感）","重視獨特與深層感受，留意放大缺少而忽略已有"],
+ ["腦中心（思考）","重視理解與獨立空間，留意停在觀察而延遲行動"],
+ ["腦中心（思考）","重視安全與可靠依靠，留意過度推演最壞風險"],
+ ["腦中心（思考）","重視自由與新鮮體驗，留意遇到沉悶就想跳開"],
+ ["腹中心（本能）","重視掌控與保護界線，留意用力過猛或急著攤牌"],
+ ["腹中心（本能）","重視和諧與內在平靜，留意順應他人而延後自己"]
+];
 function bitsOf(name){const n=N.indexOf(name)+1;for(let lo=0;lo<8;lo++){const up=KW[lo].indexOf(n);if(up>=0)return lo|up<<3}}
-const $=id=>document.getElementById(id);
 TYPES.forEach((t,i)=>$("type").add(new Option(`${i+1} 型 ${t}`,i)));
 ["生命","生活","職場","婚姻"].forEach((a,i)=>$("area").add(new Option(a,i)));
 // [性格傾向, 壓力方向, 成長方向]
 const P=[["標準高、自我要求嚴，看到錯就想改",4,7],["重視被需要，容易先顧別人",8,4],["重目標與表現，容易把成果當成自己的價值",9,6],["重視獨特與真實感受，容易覺得沒人懂",2,1],["重視理解與獨立，容易退後觀察",7,8],["重視安全與可靠，容易先想到風險",3,9],["追求新鮮與可能性，容易避開沉悶",1,5],["重視掌控與保護，容易用力過猛",5,2],["重視和諧，容易順著別人、延後自己的事",6,3]];
 const V="順動險悅止明入健".split(""), POS=["初","二","三","四","五","上"], WHERE=["起步的第一步","內心與身邊親近的人","由內轉向外的關口","剛踏進外部環境時","做主、負責的位置","事情的收尾與分寸"];
+
+function matchInRoute(hexShort,t){
+ const hits=[];
+ R[t].forEach((r,area)=>{
+  if(r[0]===hexShort)hits.push({area,role:"起點卦",cls:"k-now",desc:`此卦為你【${AREAS[area]}】路線的出發點；留意自動滑向「${r[1]}（${r[2]}）」，可刻意練習「${r[3]}（${r[4]}）」`,actHex:r[3]});
+  if(r[1]===hexShort)hits.push({area,role:"慣性卦",cls:"k-habit",desc:`此卦正是你【${AREAS[area]}】路線容易滑入的慣性模式（${r[2]}）；建議轉向調整卦「${r[3]}（${r[4]}）」`,actHex:r[3]});
+  if(r[3]===hexShort)hits.push({area,role:"調整卦",cls:"k-adj",desc:`此卦正是你【${AREAS[area]}】路線的成長調整方向（${r[4]}），值得順勢落實`,actHex:r[3]});
+ });
+ return hits;
+}
+
+function renderEnneagramLink(a,x){
+ const t=+$("type2").value, focusK=(asked&&asked.k>=0)?asked.k:+$("area").value;
+ const fA=hexFullName(a), fB=x?hexFullName(a^x):null;
+ const chgIdx=[0,1,2,3,4,5].filter(i=>(x>>i)&1), chgCount=chgIdx.length;
+ const chgGuide=chgCount===0?"無變爻：局勢相對穩定，重心放在本卦的當下狀態與應對。"
+  :chgCount<=2?`共 ${chgCount} 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：屬局部調整期，主看本卦，以之卦作為微調參考。`
+  :chgCount===3?`共 3 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：處於轉折關口，本卦與之卦同等重要，留意內外拉扯。`
+  :`共 ${chgCount} 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：變動幅度較大，舊局正在鬆動，重心逐漸移往之卦新局。`;
+
+ const buildHexBlock=(label,bits,f,isNext)=>{
+  const hits=matchInRoute(f.short,t);
+  if(hits.length){
+   const best=hits.find(h=>h.area===focusK)||hits[0];
+   const act=(WEEK[best.actHex]&&WEEK[best.actHex][best.area])||"";
+   const extraAreas=hits.length>1?`（另出現在${hits.filter(h=>h!==best).map(h=>`【${AREAS[h.area]}】${h.role}`).join("、")}）`:"";
+   return {
+    html:`<div class="d-card ${best.cls}">
+     <h3>${label}「${f.short}」＝ ${t+1} 型【${AREAS[best.area]}】${best.role}${extraAreas}</h3>
+     <p>${best.desc}。</p>
+     ${act?`<p><b>建議微行動（${best.actHex}卦）：</b>${act}。</p>`:""}
+     <button type="button" class="jump-btn" data-jump-area="${best.area}">前往檢視 ${t+1} 型【${AREAS[best.area]}】路線詳解 →</button>
+    </div>`,
+    text:`- ${label}「${f.short}」命中 ${t+1} 型【${AREAS[best.area]}】${best.role}：${best.desc}。${act?" 建議微行動："+act+"。":""}`
+   };
+  }
+  const w=wuxingInfo(bits);
+  const act=(WEEK[f.short]&&WEEK[f.short][focusK])||"";
+  const tip=w.n>3?`此卦陽爻較多（偏主動），結合 ${t+1} 型特質，推進時留意節制與留白。`
+   :w.n<3?`此卦陰爻較多（偏靜守配合），結合 ${t+1} 型特質，留意別因等待而失去自身立場。`
+   :`此卦陰陽均衡，適合以 ${t+1} 型的優勢穩步應對，同時保持彈性。`;
+  return {
+   html:`<div class="d-card ${isNext?"k-next":"k-now"}">
+    <h3>以 ${t+1} 型視角看${label}「${f.short}」</h3>
+    <p>${tip}（${w.name}：${w.text}）</p>
+    ${act?`<p><b>參考微行動（${AREAS[focusK]}）：</b>${act}。</p>`:""}
+   </div>`,
+   text:`- ${label}「${f.short}」（${t+1} 型視角）：${tip}${act?" 參考微行動："+act+"。":""}`
+  };
+ };
+
+ const blkA=buildHexBlock("本卦",a,fA,false);
+ const blkB=fB?buildHexBlock("之卦",a^x,fB,true):null;
+ const html=`<section class="link-card">
+  <p class="k-me">九型連動對照・${t+1} 型 ${TYPES[t]}（${CENTERS[t][0]}）</p>
+  <h2 class="k-me">從你的性格視角讀這一卦</h2>
+  <p>${CENTERS[t][1]}。</p>
+  <p class="wx ${chgCount?"k-next":"k-now"}"><b>變爻判讀重點：</b>${chgGuide}</p>
+  ${blkA.html}
+  ${blkB?blkB.html:""}
+  <div class="act-row"><button type="button" class="copy-btn" data-copy="cast">📋 複製本次起卦摘要</button></div>
+ </section>`;
+ const text=[
+  `【九型連動】${t+1} 型 ${TYPES[t]}（${CENTERS[t][0]}）`,
+  `變爻重點：${chgGuide}`,
+  blkA.text,
+  blkB?blkB.text:""
+ ].filter(Boolean).join("\n");
+ return {html,text,chgGuide};
+}
+
+function cast(){
+ const custom=$("customQ").value.trim();
+ const k=custom?-1:AREAS.findIndex((_,j)=>$("q"+j).value);
+ asked=custom?{k:-1,q:custom}:(k<0?null:{k,q:$("q"+k).value});
+ const m=document.querySelector("[name=m]:checked").value, v=[...Array(6)].map(()=>draw(m));
+ let a=0,x=0;v.forEach((y,i)=>{if(y%2)a|=1<<i;if(y===6||y===9)x|=1<<i});
+ const qLabel=asked?(asked.k<0?"自訂提問":AREAS[asked.k]):"";
+ const link=renderEnneagramLink(a,x);
+
+ $("out").innerHTML=
+  (asked?`<section style="grid-column:1/-1"><p>你的問題・${qLabel}</p><h2>${escHtml(asked.q)}</h2></section>`:"")
+  +card("本卦",a,v).replace("</section>",explain(a,"本卦：看目前的處境。")+"</section>")
+  +(x?card("之卦",a^x).replace("</section>",explain(a^x,"之卦：看可能的走向。")+"</section>"):`<section class="k-now"><p class="k-now">無變爻・守本卦</p><h2 class="k-now">局勢相對穩定</h2><p>目前沒有變爻，重點先看本卦的當下狀態與應對。</p></section>`)
+  +link.html;
+
+ // 建立純文字複製摘要
+ const t=+$("type2").value, fA=hexFullName(a), rA=I[fA.n-1], wA=wuxingInfo(a);
+ const fB=x?hexFullName(a^x):null, rB=fB?I[fB.n-1]:null;
+ const today=new Date().toLocaleDateString("zh-TW");
+ const areaIdx=(asked&&asked.k>=0)?asked.k:-1;
+ SUMMARIES.cast=[
+  `【易經九型人格起卦紀錄】${today}`,
+  `型號：${t+1} 型 ${TYPES[t]}｜方法：${m==="coin"?"三枚銅錢":"蓍草機率"}`,
+  asked?`問題（${qLabel}）：${asked.q}`:"問題：未指定（四領域通用解讀）",
+  `本卦：第 ${fA.n} 卦 ${fA.full}（${rA[0]}）｜陽${wA.n}陰${6-wA.n}・${wA.name}（${wA.text}）`,
+  areaIdx>=0?`本卦【${AREAS[areaIdx]}】：${rA[areaIdx+1]}`:`本卦四領域：生命「${rA[1]}」／生活「${rA[2]}」／職場「${rA[3]}」／婚姻「${rA[4]}」`,
+  fB?`之卦：第 ${fB.n} 卦 ${fB.full}（${rB[0]}）`:"之卦：無變爻（守本卦）",
+  fB&&areaIdx>=0?`之卦【${AREAS[areaIdx]}】：${rB[areaIdx+1]}`:"",
+  link.text
+ ].filter(Boolean).join("\n");
+}
+$("go").onclick=cast;
+
 function changeList(a,b){
  return [0,1,2,3,4,5].filter(i=>(a^b)>>i&1).map(i=>`<li><b class="chg">${POS[i]}爻（${a>>i&1?"陽轉陰・收讓":"陰轉陽・出做"}）</b>：著力點在「${WHERE[i]}」</li>`);
 }
@@ -226,12 +470,12 @@ function trigramChange(a,b){
  return [["下卦（內在）",a&7,b&7],["上卦（外在）",a>>3,b>>3]].filter(t=>t[1]!==t[2]).map(([n,x,y])=>`${n}由${S[x]}（${V[x]}）轉為${S[y]}（${V[y]}）`).join("；") || "內外上下卦象維持不變";
 }
 function detail(){
- const t=+$("type").value, k=+$("area").value, [st,h,ht,g,gt]=R[t][k], area=["生命","生活","職場","婚姻"][k];
+ const t=+$("type").value, k=+$("area").value, [st,h,ht,g,gt]=R[t][k], area=AREAS[k];
  const a=bitsOf(st), bh=bitsOf(h), bg=bitsOf(g), info=b=>I[KW[b&7][b>>3]-1], x=info(a), p=P[t];
  const chH=changeList(a,bh), chG=changeList(a,bg);
  const weekAct=(WEEK[g]&&WEEK[g][k])?WEEK[g][k]:gt;
  $("detail").innerHTML=`<h2>路線拆解與練習・${t+1} 型 ${TYPES[t]}（${area}）</h2>
- <p>${p[0]}。路線分兩條：<b class="k-habit">慣性走向</b>是順著原有習氣自動滑行的路徑；<b class="k-adj">調整走向</b>是察覺卡點後，刻意多跨出的一步。</p>
+ <p>${CENTERS[t][0]}・${p[0]}。路線分兩條：<b class="k-habit">慣性走向</b>是順著原有習氣自動滑行的路徑；<b class="k-adj">調整走向</b>是察覺卡點後，刻意多跨出的一步。</p>
  <div class="d-card k-now">
   <h3>一、起點定位：${st}（${x[0]}）</h3>
   <p>${x[k+1]}</p>
@@ -256,10 +500,19 @@ function detail(){
    <li><b>一週回看：</b>哪一步讓你覺得比較自在，哪一步還需要微調？</li>
   </ol>
  </div>
+ <div class="act-row"><button type="button" class="copy-btn" data-copy="route">📋 複製本路線與練習摘要</button></div>
  <blockquote class="d-note">
   <p>九型理論另指出：${t+1} 型壓力下往 ${p[1]} 型（${TYPES[p[1]-1]}）、成長時往 ${p[2]} 型（${TYPES[p[2]-1]}）。這和上面的卦象路線是兩套說法。</p>
   <p>卦本身不分好壞。慣性與調整的配對是類比推想，請以你的實際經驗為準。</p>
  </blockquote>`;
+
+ SUMMARIES.route=[
+  `【九型卦象路線】${t+1} 型 ${TYPES[t]}・${area}`,
+  `起點卦：${st}（${x[0]}）— ${x[k+1]}`,
+  `照慣性走：${st} → ${h}（${ht}）｜${shiftSummary(a,bh)}`,
+  `調整後走：${st} → ${g}（${gt}）｜${shiftSummary(a,bg)}`,
+  `本週具體練習（${g}卦）：${weekAct}`
+ ].join("\n");
 }
 function route(){
  const [st,h,ht,g,gt]=R[$("type").value][$("area").value], a=bitsOf(st);
@@ -270,7 +523,6 @@ function route(){
  };
  $("route").innerHTML=card("起點",a,null,"目前的出發點與基礎狀態","起點基準卦")+to("照慣性走向",h,ht)+to("調整後走向",g,gt);
 }
-$("type").onchange=$("area").onchange=()=>{route();detail()};
 
 // 各型專屬反思問句：型號 → 領域 → [渴望,恐懼,盲點,需要,卡關,突破]
 const TQ=[
@@ -403,9 +655,9 @@ const WEEK={
  "未濟":["針對還沒完成的人生計畫，寫下最後收尾的三個具體步驟","把家裡做到一半的整理或待辦事項，挑一件徹底收尾","在專案還沒定案前保持耐心，仔細檢查每一個尚未確認的環節","面對還在磨合的感情課題，保持耐心並肯定彼此已經走過的路"]
 };
 
-// 安全防護：確保全 64 卦皆有預設值，絕不因缺漏導致腳本中斷
+// 安全防護：確保全 64 卦皆有預設值
 N.forEach((name,idx)=>{
- if(!SCEN[name]){const r=I[idx];SCEN[name]=[1,2,3,4].map(a=>[r[a],`留意「${r[0]}」在日常中的表現`]);}
+ if(!SCEN[name]){const r=I[idx];SCEN[name]=[1,2,3,4].map(a=>[`一般狀態｜${r[a]}`,`日常留意｜留意「${r[0]}」在近況中的表現`]);}
  if(!WEEK[name]){const r=I[idx];WEEK[name]=[1,2,3,4].map(a=>`針對「${r[0]}」，落實：${r[a]}`);}
 });
 
@@ -438,21 +690,22 @@ function fmtScen(text){
  return p.length>1?`<b class="ck-k">【${p[0]}】</b>${p[1]}`:text;
 }
 function updateCheckCount(){
- const n=document.querySelectorAll("#checks input:checked").length;
+ const checked=[...document.querySelectorAll("#checks input:checked")];
+ const n=checked.length, coreN=checked.filter(x=>x.dataset.core==="1").length;
  const cc=$("ccount");
  cc.className=n?"k-me":"";
  cc.style.fontWeight=n?"700":"";
- cc.textContent=`已勾選 ${n} 項（建議勾選 4～8 項）`;
+ cc.textContent=n?`已勾選 ${n} 項（含核心題 ${coreN} 項）`:"已勾選 0 項（建議勾選 4～8 項）";
  $("judge").textContent=n?`看看比較像哪一卦（已選 ${n} 項）`:"看看比較像哪一卦";
 }
 
-// 各卦最具判別力的核心題索引（0=內在念頭，1=外在行為；每卦 1 題，共標示 10 題核心問題）
+// 各卦最具判別力的核心題索引（0=內在念頭，1=外在行為；每卦 1 題，核心題計 2 分、一般題計 1 分）
 const CORE_J={"乾":1,"坤":1,"屯":0,"需":0,"師":1,"比":1,"小畜":0,"履":0,"泰":1,"否":0,"同人":1,"大有":1,"謙":0,"豫":0,"隨":1,"蠱":0,"觀":0,"噬嗑":1,"賁":0,"剝":0,"復":1,"大畜":0,"大過":0,"坎":0,"離":0,"咸":1,"遯":1,"大壯":0,"晉":1,"明夷":0,"蹇":0,"益":1,"夬":1,"萃":1,"升":1,"困":0,"井":1,"革":1,"鼎":1,"震":0,"艮":1,"歸妹":0,"豐":1,"旅":0,"巽":0,"兌":1,"渙":1,"節":1,"中孚":1,"小過":0,"既濟":1,"未濟":0};
 function checks(){
  const k=+$("carea").value;
  const {t, hexes}=currentTypeData();
  $("ctitle").textContent=`處境自測（${t+1} 型 ${TYPES[t]}）`;
- $("cdesc").textContent=`不抽卦，改用最近兩週實際發生的事，推估比較像 ${t+1} 型（${TYPES[t]}）路線中的哪一卦（共 ${hexes.length*2} 題，其中金色 ${hexes.length} 題為核心判卦問題）。勾選內容不會儲存。`;
+ $("cdesc").textContent=`不抽卦，改用最近兩週實際發生的事，推估比較像 ${t+1} 型（${TYPES[t]}）路線中的哪一卦（共 ${hexes.length*2} 題；金色 ${hexes.length} 題為核心判卦問題，計分權重較高）。勾選內容不會儲存。`;
  const len=hexes.length;
  let idx=0;
  $("checks").innerHTML=[0,1].flatMap(j=>hexes.map((_,i)=>{
@@ -460,10 +713,11 @@ function checks(){
   const name=hexes[h];
   const no=String(++idx).padStart(2,"0");
   const isCore=(CORE_J[name]??0)===j;
-  return `<label class="ck${isCore?" ck-core":""}"><input type="checkbox" value="${h}"><span class="ck-no">${no}</span><span>${isCore?'<span class="core-tag">核心</span>':""}${fmtScen(SCEN[name][k][j])}</span></label>`;
+  return `<label class="ck${isCore?" ck-core":""}"><input type="checkbox" value="${h}" data-core="${isCore?1:0}"><span class="ck-no">${no}</span><span>${isCore?'<span class="core-tag">核心</span>':""}${fmtScen(SCEN[name][k][j])}</span></label>`;
  })).join("");
  $("cresult").innerHTML="";
  $("cstale").style.display="none";
+ SUMMARIES.test="";
  updateCheckCount();
 }
 
@@ -491,34 +745,95 @@ function extra(n,k){
 
 function judge(){
  const k=+$("carea").value;
- const {t, hexes}=currentTypeData();
- const score=Array(hexes.length).fill(0);
- document.querySelectorAll("#checks input:checked").forEach(x=>score[+x.value]++);
- const top=Math.max(...score), win=hexes.filter((_,i)=>score[i]===top);
+ const {t, rows, hexes}=currentTypeData();
+ const cnt=Array(hexes.length).fill(0), coreHit=Array(hexes.length).fill(0);
+ document.querySelectorAll("#checks input:checked").forEach(x=>{
+  const idx=+x.value;
+  cnt[idx]++;
+  if(x.dataset.core==="1")coreHit[idx]=1;
+ });
+ // 核心題計 2 分、一般題計 1 分（雙重符合含核心題 = 3 分；單勾核心題 = 2 分；單勾一般題 = 1 分）
+ const pts=hexes.map((_,i)=>cnt[i]+coreHit[i]);
+ const total=cnt.reduce((s,v)=>s+v,0);
+ const maxPts=Math.max(...pts);
  $("cstale").style.display="none";
- const total=score.reduce((s,v)=>s+v,0);
- if(top<2){
-  if(total>=3){
-   const picked=hexes.filter((_,i)=>score[i]===1);
-   const {rows}=currentTypeData();
-   const stN=picked.filter(n=>rows.some(r=>r[0]===n)).length;
-   const hN=picked.filter(n=>rows.some(r=>r[1]===n)).length;
-   const gN=picked.filter(n=>rows.some(r=>r[3]===n)).length;
-   $("cresult").innerHTML=`<section class="k-next" style="grid-column:1/-1"><p class="k-next">過渡觀察・已勾選 ${total} 項</p><h2 class="k-next">處境較多元／過渡中</h2><p>你勾選的近況分散在不同卦象（<b>${picked.join("、")}</b>），尚未集中在單一卦象的內外雙重訊號。</p><p>方向分布：<b class="k-now">起點狀態 ${stN} 項</b>・<b class="k-habit">慣性傾向 ${hN} 項</b>・<b class="k-adj">調整動向 ${gN} 項</b>。可再回看上方清單，確認是否有遺漏的念頭或行為。</p></section>`;
-   return;
-  }
-  $("cresult").innerHTML="<section><h2>線索不足</h2><p>目前勾選較少，還沒有任何一卦符合兩項，建議憑直覺勾選 4～8 項最貼近最近兩週的描述。</p></section>";
+
+ if(total===0){
+  $("cresult").innerHTML=`<section style="grid-column:1/-1"><h2>尚未勾選項目</h2><p>請先從上方勾選貼近最近兩週的描述（建議 4～8 項，可優先留意金色核心問題）。</p></section>`;
+  SUMMARIES.test="";
   return;
  }
- const keep=asked; asked={k};
+
  const pairs=PAIR_BY_TYPE[t]||[];
+ const today=new Date().toLocaleDateString("zh-TW");
+ const distText=listHex=>{
+  const stN=listHex.filter(n=>rows.some(r=>r[0]===n)).length;
+  const hN=listHex.filter(n=>rows.some(r=>r[1]===n)).length;
+  const gN=listHex.filter(n=>rows.some(r=>r[3]===n)).length;
+  return {stN,hN,gN};
+ };
+
+ // 情境 1：只勾了一般題（maxPts === 1）
+ if(maxPts<2){
+  if(total>=3){
+   const picked=hexes.filter((_,i)=>cnt[i]===1);
+   const d=distText(picked);
+   $("cresult").innerHTML=`<section class="k-next" style="grid-column:1/-1"><p class="k-next">過渡觀察・已勾選 ${total} 項（尚未勾中核心題）</p><h2 class="k-next">處境較多元／過渡中</h2><p>你勾選的近況分散在不同卦象（<b>${picked.join("、")}</b>），且尚未勾中任何金色核心判卦題。</p><p>方向分布：<b class="k-now">起點狀態 ${d.stN} 項</b>・<b class="k-habit">慣性傾向 ${d.hN} 項</b>・<b class="k-adj">調整動向 ${d.gN} 項</b>。建議回看上方<b class="k-core">金色核心問題</b>，更能精準定卦。</p><div class="act-row"><button type="button" class="copy-btn" data-copy="test">📋 複製自測摘要</button></div></section>`;
+   SUMMARIES.test=`【處境自測紀錄】${today}\n型號：${t+1} 型 ${TYPES[t]}｜領域：${AREAS[k]}\n判定：處境較多元／過渡中（已選 ${total} 項，未命中核心題）\n涉及卦象：${picked.join("、")}（起點 ${d.stN}・慣性 ${d.hN}・調整 ${d.gN}）`;
+   return;
+  }
+  $("cresult").innerHTML=`<section style="grid-column:1/-1"><h2>線索不足</h2><p>目前勾選較少且尚未命中金色核心題，建議憑直覺勾選 4～8 項最貼近最近兩週的描述。</p></section>`;
+  SUMMARIES.test="";
+  return;
+ }
+
+ const win=hexes.filter((_,i)=>pts[i]===maxPts);
+
+ // 情境 2：未有雙重符合，但勾中了 4 個以上金色核心題
+ if(maxPts===2&&win.length>3){
+  const d=distText(win);
+  const hints=pairs.filter(p=>win.includes(p[0])&&win.includes(p[1])).map(p=>`<p><b>${p[0]}／${p[1]}：</b>${p[2]}</p>`).join("");
+  $("cresult").innerHTML=`<section class="k-core" style="grid-column:1/-1"><p class="k-core">多項核心訊號同時浮現・共 ${win.length} 卦</p><h2 class="k-core">處境正處於多向交會</h2><p>你同時勾中了 ${win.length} 題金色核心問題（<b>${win.join("、")}</b>），尚無單一卦象同時命中內外兩題。</p><p>核心方向分布：<b class="k-now">起點 ${d.stN} 卦</b>・<b class="k-habit">慣性 ${d.hN} 卦</b>・<b class="k-adj">調整 ${d.gN} 卦</b>。建議補勾對應的另一半描述，或從中挑選 1～3 個最貼近本週的核心題。</p>${hints}<div class="act-row"><button type="button" class="copy-btn" data-copy="test">📋 複製自測摘要</button></div></section>`;
+  SUMMARIES.test=`【處境自測紀錄】${today}\n型號：${t+1} 型 ${TYPES[t]}｜領域：${AREAS[k]}\n判定：多項核心訊號交會（${win.join("、")}）\n方向分布：起點 ${d.stN}・慣性 ${d.hN}・調整 ${d.gN}`;
+  return;
+ }
+
+ // 情境 3：雙重符合（maxPts === 3）或 核心題精準浮現（maxPts === 2 且 1~3 卦）
+ const keep=asked; asked={k};
+ const isDouble=maxPts===3;
  const hints=pairs.filter(p=>win.includes(p[0])&&win.includes(p[1])).map(p=>`<p><b>${p[0]}／${p[1]}：</b>${p[2]}</p>`).join("");
- const head=win.length>1?`<section class="k-warn" style="grid-column:1/-1"><p class="k-warn">需進一步辨析</p><h2 class="k-warn">${win.length} 卦同分</h2><p>${win.join("、")}。請回想哪些事最常發生。</p>${hints}</section>`:"";
- $("cresult").innerHTML=head+win.map(n=>{const b=bitsOf(n);return card(`目前較像（符合 ${top} 項）`,b).replace("</section>",explain(b,"此卦的一般意思：")+extra(n,k)+"</section>")}).join("");
+ const secCore=isDouble?hexes.filter((_,i)=>pts[i]===2):[];
+ let head="";
+ if(win.length>1){
+  head=`<section class="k-warn" style="grid-column:1/-1"><p class="k-warn">需進一步辨析・${isDouble?"雙重符合同分":"核心訊號同分"}</p><h2 class="k-warn">${win.length} 卦同分</h2><p>${win.join("、")}。請回想哪一項在最近兩週最常發生。</p>${hints}</section>`;
+ }else if(!isDouble){
+  head=`<section class="k-core" style="grid-column:1/-1"><p class="k-core">核心題優先判定</p><h2 class="k-core">核心訊號指向「${win[0]}」卦</h2><p>目前尚無單卦勾滿兩題，但你勾中了「${win[0]}」卦的金色核心判卦題，因此優先呈現此卦供自我觀察。</p></section>`;
+ }
+ const cardLabel=isDouble?"目前較像（雙重符合・含核心題）":"目前較像（核心訊號相符）";
+ const secNote=secCore.length?`<section class="k-core" style="grid-column:1/-1"><p class="k-core">次要核心訊號</p><p>除主卦外，你另勾中了 <b>${secCore.join("、")}</b> 的金色核心題，可留意其交織影響。</p></section>`:"";
+ const copyBar=`<div class="act-row" style="grid-column:1/-1"><button type="button" class="copy-btn" data-copy="test">📋 複製自測結果摘要</button></div>`;
+
+ $("cresult").innerHTML=head+win.map(n=>{const b=bitsOf(n);return card(cardLabel,b).replace("</section>",explain(b,"此卦的一般意思：")+extra(n,k)+"</section>")}).join("")+secNote+copyBar;
  asked=keep;
+
+ // 建立純文字複製摘要
+ const winLines=win.map(n=>{
+  const b=bitsOf(n), f=hexFullName(b), r=I[f.n-1];
+  const starts=rows.some(p=>p[0]===n), kind=starts?"起點卦":rows.some(p=>p[1]===n)?"慣性卦":"調整卦";
+  const why=[...document.querySelectorAll("#checks input:checked")].filter(x=>hexes[+x.value]===n).map(x=>x.parentElement.lastElementChild.textContent.replace(/^核心/,""));
+  return `- 第 ${f.n} 卦 ${f.full}（${r[0]}｜${kind}）\n  依據：${why.join("；")}\n  【${AREAS[k]}】一般意思：${r[k+1]}\n  本週一件事：${WEEK[n][k]}`;
+ });
+ SUMMARIES.test=[
+  `【易經九型處境自測紀錄】${today}`,
+  `型號：${t+1} 型 ${TYPES[t]}｜領域：${AREAS[k]}｜判定方式：${isDouble?"雙重符合（含核心題）":"核心題優先判定"}`,
+  ...winLines,
+  secCore.length?`次要核心訊號：${secCore.join("、")}`:""
+ ].filter(Boolean).join("\n");
 }
 
-$("carea").onchange=checks;
+$("onlyCore").onchange=()=>{
+ $("checks").classList.toggle("only-core",$("onlyCore").checked);
+};
 $("checks").onchange=()=>{
  updateCheckCount();
  if($("cresult").innerHTML.trim()){$("cstale").style.display="block";}
@@ -527,11 +842,12 @@ $("clearC").onclick=()=>{
  document.querySelectorAll("#checks input:checked").forEach(x=>x.checked=false);
  $("cresult").innerHTML="";
  $("cstale").style.display="none";
+ SUMMARIES.test="";
  updateCheckCount();
 };
 $("judge").onclick=judge;
 
-// 三處型號下拉選單完全同步（上方起卦、中間路線、下方自測）
+// 三處型號與兩處領域完全同步
 [...$("type").options].forEach(o=>$("type2").add(new Option(o.text,o.value)));
 function syncType(val){
  $("type").value=val;
@@ -539,16 +855,24 @@ function syncType(val){
  $("type3").value=val;
  route();detail();fill();checks();
 }
-$("type").onchange=()=>{syncType($("type").value)};
-$("type2").onchange=()=>{syncType($("type2").value)};
-$("type3").onchange=()=>{syncType($("type3").value)};
-AREAS.forEach((_,k)=>$("q"+k).addEventListener("change",()=>{if($("q"+k).value){$("area").value=k;$("carea").value=k;route();detail();checks()}}));
+function syncArea(val){
+ $("area").value=val;
+ $("carea").value=val;
+ route();detail();checks();
+}
+$("type").onchange=()=>syncType($("type").value);
+$("type2").onchange=()=>syncType($("type2").value);
+$("type3").onchange=()=>syncType($("type3").value);
+$("area").onchange=()=>syncArea($("area").value);
+$("carea").onchange=()=>syncArea($("carea").value);
+AREAS.forEach((_,k)=>$("q"+k).addEventListener("change",()=>{if($("q"+k).value)syncArea(String(k))}));
 
 // 依內容性質上色：同一類項目顏色相同
 const KINDS=[[/^(本卦|起點|目前較像|一、|位置與路線)/,"now"],[/^之卦/,"next"],[/^(照慣性|二、|退回提醒)/,"habit"],[/^(調整後|三、|四、|本週一件事|可轉向)/,"adj"],[/^(你的問題|你的依據)/,"me"]];
 const kindOf=t=>(KINDS.find(x=>x[0].test(t))||[])[1];
 function paint(){
  document.querySelectorAll("#out section,#route section,#cresult section").forEach(sec=>{
+  if(sec.classList.contains("link-card"))return;
   const f=sec.firstElementChild, k=f&&f.tagName==="P"&&kindOf(f.textContent);
   if(!k)return;
   sec.classList.add("k-"+k);
