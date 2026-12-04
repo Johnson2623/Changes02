@@ -26,6 +26,7 @@ hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 h3{margin:16px 0 0;font-size:17px}dl{margin:0}dt{font-weight:700;color:var(--accent);margin-top:8px}dd{margin:0}
 .wx{font-size:14px;margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
 .el{display:inline-block;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 6px;margin:0 2px;font-weight:700}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.ck input{margin-top:6px;flex:none}
 footer{font-size:13px;color:var(--mute);margin-top:20px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&family=Noto+Serif+TC:wght@700&display=swap">
@@ -49,6 +50,13 @@ footer{font-size:13px;color:var(--mute);margin-top:20px}
 </div>
 <div class="out" id="route" aria-live="polite"></div>
 <section id="detail" style="margin-top:12px"></section>
+<hr>
+<h2>處境自測（5 型版）</h2>
+<p>不抽卦，改用最近兩週實際發生的事，推估比較像哪一卦。目前是 5 型試用版，僅供自我觀察；勾選內容不會儲存。</p>
+<label>領域<select id="carea"></select></label>
+<div id="checks" style="margin:12px 0"></div>
+<button id="judge">看看比較像哪一卦</button>
+<div class="out" id="cresult" aria-live="polite"></div>
 <footer>紅色為變爻（老陰、老陽），之卦是變爻陰陽反轉的結果。結果為隨機抽樣，僅供娛樂與反思，不具預測力。陰陽五行以下卦為內、上卦為外解讀，不同於梅花易數的體用法。詮釋是依卦義做的現代解讀，不含卦辭、爻辭；若關係中有暴力或安全疑慮，請直接求助。</footer>
 </main>
 <script>
@@ -169,6 +177,32 @@ function fill(){
 $("type").addEventListener("change",fill);
 $("type2").addEventListener("change",fill);
 fill();
+// 5 型處境自測：[卦, [生命, 生活, 職場, 婚姻] 各兩條情境]
+const C=[["大畜",[["一直進修，覺得將來會用到","累積了很多知識，還沒決定用在哪"],["買書、存教材，打算以後用","研究器材或方法很久，還沒開始做"],["私下把問題研究透，還沒提出","報告一直在補資料，但有交件日"],["讀了溝通方法，還沒跟對方試","心裡準備好想說的話，在等適當時機"]]],["觀",[["常思考人生方向，看別人怎麼選","對新的人生選項先旁觀了解"],["看很多運動或旅行資訊，還在比較","參加活動時多半在旁邊看"],["開會先聽，有看法但先不說","先摸清局勢和人際再決定參不參與"],["留意對方反應，在心裡分析","先觀察對方心情，再決定要不要開口"]]],["艮",[["想學想做的事都提不起勁","覺得還沒準備好，乾脆不開始"],["原定計畫一直擱著","假日只想不動，連喜歡的事也不做"],["用「還沒準備好」拒絕機會","工作停在原地，不想推進"],["話題一來就停住，不回應","明知該談的事，決定不碰"]]],["剝",[["能交流想法的人越來越少","原本支撐你的興趣或關係一項項消失"],["訊息越回越慢，邀約常推掉","作息變亂，運動停掉"],["越來越少參與討論","工作上的消息和人脈漸漸斷掉"],["共同活動一項項消失","兩人每天說的話越來越少"]]],["蠱",[["舊的人生課題反覆分析，卻沒有處理","同一個遺憾拖了好幾年"],["帳單或整理工作一拖再拖","身體小毛病一直沒去看"],["研究開了很多頭，沒幾件收尾","交件延遲，待辦越積越多"],["同一個問題反覆出現，沒有解決","答應處理的事拖成舊帳"]]],["否",[["覺得沒人能懂，也不想解釋","和周圍的價值觀像隔著一道牆"],["家人說話你聽著，卻不回應","求助或表達需要說不出口"],["你講專業，別人聽不懂，彼此放棄","和主管或同事各做各的，訊息不流通"],["冷靜講理，對方覺得被推開","彼此都覺得說了也沒用"]]],["泰",[["所學幫到人，自己也有收穫","想法和行動越來越一致"],["獨處和相處都安排得順","需要幫忙時說得出口，也能幫人"],["願意解釋，也聽得進回饋","跨部門合作溝通順暢"],["能說想法，也能聽對方感受","各自有空間，相聚時也投入"]]],["比",[["找到能長期交流的同好","願意讓信任的人了解自己"],["固定參加聚會或社團","主動約朋友見面"],["主動找夥伴合作","向信任的同事或前輩請教"],["主動靠近，安排兩人時間","願意讓對方進入自己的興趣或心事"]]],["大有",[["能力被認可，也願意分享","有餘力把知識教給別人"],["累積的興趣做出作品","有精力和資源招待或照顧別人"],["公開發表成果","因專業拿到資源或更大責任"],["大方分享時間和心力","能對伴侶表達欣賞，也接受對方欣賞"]]],["益",[["一個小行動開啟了新機會","改掉一個舊習慣後感到成長"],["開始運動或學習，看得到進步","調整一件日常小事，生活變順"],["先交初版，靠回饋改進","主動多做一步，帶來新的合作"],["做了一件對方在意的事","一方主動後，兩人的互動回暖"]]]];
+const TIP={大畜:"替累積的東西定一個使用日期，先拿出一小部分。",觀:"挑一件看清楚的事，試著參與一次。",艮:"先做五分鐘就能完成的一小步。",剝:"先保住一個聯絡或一個日常習慣。",蠱:"挑一件未結的事收尾，其他先暫停。",否:"用一句簡單的話說出你正在想什麼。",泰:"記下是什麼讓溝通順暢，繼續維持。",比:"固定下一次見面或合作的時間。",大有:"分享成果與功勞，也留時間恢復精力。",益:"把有效的小行動再做一次。"};
+const PAIR=[["大畜","艮","還在學、有下一步嗎？有偏大畜，沒有偏艮。"],["觀","否","雙方還知道彼此在想什麼嗎？通偏觀，不通偏否。"],["大畜","蠱","累積的是實力，還是欠著的事？實力偏大畜，欠事偏蠱。"],["艮","剝","是停住不動，還是原有的支持正在流失？前者偏艮，後者偏剝。"]];
+AREAS.forEach((a,i)=>$("carea").add(new Option(a,i)));
+function checks(){
+ const k=+$("carea").value;
+ // 交錯排列，不顯示卦名，減少先入為主
+ $("checks").innerHTML=[0,1].flatMap(j=>C.map((_,i)=>{const h=(i*3+j*5)%10;return `<label class="ck"><input type="checkbox" value="${h}"><span>${C[h][1][k][j]}</span></label>`})).join("");
+ $("cresult").innerHTML="";
+}
+function judge(){
+ const k=+$("carea").value, score=Array(10).fill(0);
+ document.querySelectorAll("#checks input:checked").forEach(x=>score[+x.value]++);
+ const top=Math.max(...score), win=C.map(c=>c[0]).filter((_,i)=>score[i]===top);
+ if(top<2){$("cresult").innerHTML="<section><h2>線索不足</h2><p>還沒有任何一卦符合兩項，再觀察看看。</p></section>";return}
+ const keep=asked; asked={k};
+ const hints=PAIR.filter(p=>win.includes(p[0])&&win.includes(p[1])).map(p=>`<p><b>${p[0]}／${p[1]}：</b>${p[2]}</p>`).join("");
+ const head=win.length>1?`<section style="grid-column:1/-1"><h2>${win.length} 卦同分</h2><p>${win.join("、")}。請回想哪些事最常發生。</p>${hints}</section>`:"";
+ $("cresult").innerHTML=head+win.map(n=>{const b=bitsOf(n);return card(`目前較像（符合 ${top} 項）`,b).replace("</section>",explain(b,"此卦的一般意思：")+`<p><b>可以試試：</b>${TIP[n]}</p></section>`)}).join("");
+ asked=keep;
+}
+$("carea").onchange=checks;
+$("checks").onchange=()=>{$("cresult").innerHTML=""};
+$("judge").onclick=judge;
+checks();
 </script>
 
 </html>
