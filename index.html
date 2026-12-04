@@ -10,18 +10,18 @@ html,body{overflow-x:clip}
 /* 單欄響應式：分頁導覽（抽爻起卦／九型路線／處境自測） */
 :root{
  --bg:#eef1ee;--card:#fbfcfb;--fg:#1c2a27;--mute:#556661;--line:#cbd5d1;--on:#fff;
- --now:#124ea3;--next:#00636e;--habit:#9e3f00;--adj:#1f6116;--me:#5e2e9d;--accent:#a8241d;--core:#7d5b00;--core-b:#c99700;
+ --now:#0b57d0;--next:#b8146b;--habit:#b54708;--adj:#146c2e;--me:#6b21a8;--accent:#c62828;--core:#7d5b00;--core-b:#c99700;
  --w木:#246b28;--w火:#b52222;--w土:#855300;--w金:#5c5c66;--w水:#1256a3
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
  --bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--on:#1a0b09;
- --now:#82bfff;--next:#63dfe6;--habit:#ffb36b;--adj:#9be378;--me:#cfa8ff;--accent:#ff857a;--core:#f5cc50;--core-b:#e0b330;
+ --now:#66b2ff;--next:#ff74c4;--habit:#ffaa4c;--adj:#6ee787;--me:#c695ff;--accent:#ff6b63;--core:#f5d04c;--core-b:#e0b330;
  --w木:#82d686;--w火:#ff8c82;--w土:#ebc059;--w金:#d9d9e2;--w水:#7ebcff;
  color-scheme:dark
 }}
 :root[data-theme="dark"]{
  --bg:#101817;--card:#17211f;--fg:#e4ece9;--mute:#9bb0aa;--line:#2e3d39;--on:#1a0b09;
- --now:#82bfff;--next:#63dfe6;--habit:#ffb36b;--adj:#9be378;--me:#cfa8ff;--accent:#ff857a;--core:#f5cc50;--core-b:#e0b330;
+ --now:#66b2ff;--next:#ff74c4;--habit:#ffaa4c;--adj:#6ee787;--me:#c695ff;--accent:#ff6b63;--core:#f5d04c;--core-b:#e0b330;
  --w木:#82d686;--w火:#ff8c82;--w土:#ebc059;--w金:#d9d9e2;--w水:#7ebcff;
  color-scheme:dark
 }
@@ -71,7 +71,7 @@ ul,ol{margin:6px 0;padding-left:1.3em}
 /* 統一語意色系統：同一項目從標題、標籤到內文顏色完全一致 */
 .k-now{--k:var(--now)}.k-next{--k:var(--next)}.k-habit{--k:var(--habit)}.k-adj{--k:var(--adj)}.k-me{--k:var(--me)}.k-warn{--k:var(--accent)}.k-core{--k:var(--core)}
 [class*="k-"],[class*="k-"] :is(p,li,dt,dd,h2,h3,span,b,summary):not(.wx):not([class*="k-"]){color:var(--k)}
-section[class*="k-"]{border-color:var(--k);border-width:2px}
+section[class*="k-"]{border-color:var(--k);border-width:2px;border-top-width:5px;background:color-mix(in srgb,var(--k) 3.5%,var(--card))}
 section.link-card{border:2px solid var(--me);grid-column:1/-1}
 .d-card{margin-top:12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--k,var(--line)) 35%,var(--line));border-left:4px solid var(--k,var(--line));background:color-mix(in srgb,var(--k,transparent) 4%,var(--bg));border-radius:0 6px 6px 0}
 .d-card h3{margin:0 0 6px;font-size:16px}
@@ -108,7 +108,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 </div>
 <div class="legend" aria-label="顏色說明">
  <span style="color:var(--now)">藍：現況／起點</span>
- <span style="color:var(--next)">青：之卦走向</span>
+ <span style="color:var(--next)">玫紅：之卦走向</span>
  <span style="color:var(--habit)">橘：慣性／留意</span>
  <span style="color:var(--adj)">綠：調整／行動</span>
  <span style="color:var(--me)">紫：你的問題與依據</span>
