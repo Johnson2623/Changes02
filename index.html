@@ -93,6 +93,7 @@ section.link-card{border:2px solid var(--me);grid-column:1/-1}
 .core-toggle input{margin:0;accent-color:var(--core-b)}
 .stale{background:var(--card);border:1.5px dashed var(--accent);color:var(--accent);font-weight:700;padding:8px 12px;border-radius:6px;font-size:14px;margin-top:12px;display:none}
 .shift-tag{font-size:14px;margin:4px 0 10px}
+.term-note{display:inline-block;font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:0 7px;margin:0 3px 0 5px;vertical-align:1px;background:color-mix(in srgb,currentColor 8%,var(--card));white-space:nowrap}
 .act-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .copy-btn{width:auto;background:var(--card);color:var(--me);border:1.5px solid var(--me);padding:7px 14px;font-size:14px;border-radius:6px}
 .copy-btn:hover{background:color-mix(in srgb,var(--me) 10%,var(--card))}
@@ -108,7 +109,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
 </div>
 <div class="legend" aria-label="顏色說明">
  <span style="color:var(--now)">藍：現況／起點</span>
- <span style="color:var(--next)">玫紅：之卦走向</span>
+ <span style="color:var(--next)">玫紅：之卦（事情可能的發展）</span>
  <span style="color:var(--habit)">橘：慣性／留意</span>
  <span style="color:var(--adj)">綠：成長／行動</span>
  <span style="color:var(--me)">紫：你的問題與依據</span>
@@ -166,7 +167,7 @@ footer{font-size:13px;color:var(--mute);margin-top:24px;padding-top:14px;border-
  <div class="out" id="cresult" aria-live="polite"></div>
 </div>
 
-<footer>紅色為變爻（老陰、老陽），之卦是變爻陰陽反轉的結果。結果為隨機抽樣，僅供娛樂與反思，不具預測力。陰陽五行以下卦為內、上卦為外解讀，不同於梅花易數的體用法。詮釋是依卦義做的現代解讀，不含卦辭、爻辭；若關係中有暴力或安全疑慮，請直接求助。</footer>
+<footer>紅色為變爻（老陰、老陽），之卦（事情可能的發展）是變爻陰陽反轉的結果。結果為隨機抽樣，僅供娛樂與反思，不具預測力。陰陽五行以下卦為內、上卦為外解讀，不同於梅花易數的體用法。詮釋是依卦義做的現代解讀，不含卦辭、爻辭；若關係中有暴力或安全疑慮，請直接求助。</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -367,11 +368,13 @@ function renderEnneagramLink(a,x){
  const fA=hexFullName(a), fB=x?hexFullName(a^x):null;
  const chgIdx=[0,1,2,3,4,5].filter(i=>(x>>i)&1), chgCount=chgIdx.length;
  const chgGuide=chgCount===0?"無變爻：局勢相對穩定，重心放在本卦的當下狀態與應對。"
-  :chgCount<=2?`共 ${chgCount} 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：屬局部調整期，主看本卦，以之卦作為微調參考。`
-  :chgCount===3?`共 3 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：處於轉折關口，本卦與之卦同等重要，留意內外拉扯。`
-  :`共 ${chgCount} 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：變動幅度較大，舊局正在鬆動，重心逐漸移往之卦新局。`;
+  :chgCount<=2?`共 ${chgCount} 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：屬局部調整期，主看本卦，以之卦（事情可能的發展）作為微調參考。`
+  :chgCount===3?`共 3 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：處於轉折關口，本卦與之卦（事情可能的發展）同等重要，留意內外拉扯。`
+  :`共 ${chgCount} 個變爻（${chgIdx.map(i=>POS[i]+"爻").join("、")}）：變動幅度較大，舊局正在鬆動，重心逐漸移往之卦（事情可能的發展）的新局。`;
 
  const buildHexBlock=(label,bits,f,isNext)=>{
+  const labelHtml=isNext?`${label}<span class="term-note">事情可能的發展</span>`:label;
+  const labelText=isNext?`${label}（事情可能的發展）`:label;
   const hits=matchInRoute(f.short,t);
   if(hits.length){
    const best=hits.find(h=>h.area===focusK)||hits[0];
@@ -379,12 +382,12 @@ function renderEnneagramLink(a,x){
    const extraAreas=hits.length>1?`（另出現在${hits.filter(h=>h!==best).map(h=>`【${AREAS[h.area]}】${h.role}`).join("、")}）`:"";
    return {
     html:`<div class="d-card ${best.cls}">
-     <h3>${label}「${f.short}」＝ ${t+1} 型【${AREAS[best.area]}】${best.role}${extraAreas}</h3>
+     <h3>${labelHtml}「${f.short}」＝ ${t+1} 型【${AREAS[best.area]}】${best.role}${extraAreas}</h3>
      <p>${best.desc}。</p>
      ${act?`<p><b>建議微行動（${best.actHex}卦）：</b>${act}。</p>`:""}
      <button type="button" class="jump-btn" data-jump-area="${best.area}">前往檢視 ${t+1} 型【${AREAS[best.area]}】路線詳解 →</button>
     </div>`,
-    text:`- ${label}「${f.short}」命中 ${t+1} 型【${AREAS[best.area]}】${best.role}：${best.desc}。${act?" 建議微行動："+act+"。":""}`
+    text:`- ${labelText}「${f.short}」命中 ${t+1} 型【${AREAS[best.area]}】${best.role}：${best.desc}。${act?" 建議微行動："+act+"。":""}`
    };
   }
   const w=wuxingInfo(bits);
@@ -394,11 +397,11 @@ function renderEnneagramLink(a,x){
    :`此卦陰陽均衡，適合以 ${t+1} 型的優勢穩步應對，同時保持彈性。`;
   return {
    html:`<div class="d-card ${isNext?"k-next":"k-now"}">
-    <h3>以 ${t+1} 型視角看${label}「${f.short}」</h3>
+    <h3>以 ${t+1} 型視角看${labelHtml}「${f.short}」</h3>
     <p>${tip}（${w.name}：${w.text}）</p>
     ${act?`<p><b>參考微行動（${AREAS[focusK]}）：</b>${act}。</p>`:""}
    </div>`,
-   text:`- ${label}「${f.short}」（${t+1} 型視角）：${tip}${act?" 參考微行動："+act+"。":""}`
+   text:`- ${labelText}「${f.short}」（${t+1} 型視角）：${tip}${act?" 參考微行動："+act+"。":""}`
   };
  };
 
@@ -434,7 +437,7 @@ function cast(){
  $("out").innerHTML=
   (asked?`<section style="grid-column:1/-1"><p>你的問題・${qLabel}</p><h2>${escHtml(asked.q)}</h2></section>`:"")
   +card("本卦",a,v).replace("</section>",explain(a,"本卦：看目前的處境。")+"</section>")
-  +(x?card("之卦",a^x).replace("</section>",explain(a^x,"之卦：看可能的走向。")+"</section>"):`<section class="k-now"><p class="k-now">無變爻・守本卦</p><h2 class="k-now">局勢相對穩定</h2><p>目前沒有變爻，重點先看本卦的當下狀態與應對。</p></section>`)
+  +(x?card('之卦<span class="term-note">事情可能的發展</span>',a^x).replace("</section>",explain(a^x,"之卦（事情可能的發展）：看變爻之後事情可能的發展方向。")+"</section>"):`<section class="k-now"><p class="k-now">無變爻・守本卦</p><h2 class="k-now">局勢相對穩定</h2><p>目前沒有變爻，重點先看本卦的當下狀態與應對。</p></section>`)
   +link.html;
 
  // 建立純文字複製摘要
@@ -448,8 +451,8 @@ function cast(){
   asked?`問題（${qLabel}）：${asked.q}`:"問題：未指定（四領域通用解讀）",
   `本卦：第 ${fA.n} 卦 ${fA.full}（${rA[0]}）｜陽${wA.n}陰${6-wA.n}・${wA.name}（${wA.text}）`,
   areaIdx>=0?`本卦【${AREAS[areaIdx]}】：${rA[areaIdx+1]}`:`本卦四領域：生命「${rA[1]}」／生活「${rA[2]}」／職場「${rA[3]}」／婚姻「${rA[4]}」`,
-  fB?`之卦：第 ${fB.n} 卦 ${fB.full}（${rB[0]}）`:"之卦：無變爻（守本卦）",
-  fB&&areaIdx>=0?`之卦【${AREAS[areaIdx]}】：${rB[areaIdx+1]}`:"",
+  fB?`之卦（事情可能的發展）：第 ${fB.n} 卦 ${fB.full}（${rB[0]}）`:"之卦（事情可能的發展）：無變爻（守本卦）",
+  fB&&areaIdx>=0?`之卦（事情可能的發展）【${AREAS[areaIdx]}】：${rB[areaIdx+1]}`:"",
   link.text
  ].filter(Boolean).join("\n");
 }
