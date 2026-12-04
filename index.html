@@ -38,6 +38,17 @@ section[class*="k-"]{color:var(--fg);border-color:var(--k);border-width:2px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 12px;font-size:14px;color:var(--mute)}
 .stale{background:var(--card);border:1px dashed var(--accent);color:var(--accent);padding:8px 12px;border-radius:6px;font-size:14px;margin-top:12px;display:none}
 .shift-tag{font-size:13px;opacity:.9;margin:4px 0 10px}
+.d-card{margin-top:14px;padding:12px 14px;border-left:4px solid var(--dc,var(--line));background:var(--bg);border-radius:0 6px 6px 0}
+.d-card h3{margin:0 0 6px;font-size:16px;color:var(--dc,var(--fg))}
+.d-card p,.d-card li{color:var(--fg);margin:4px 0}
+.d-card .d-sub{font-size:14px;color:var(--mute);margin-bottom:8px}
+.d-now{--dc:var(--now)}.d-habit{--dc:var(--habit)}.d-adj{--dc:var(--adj)}
+.yaod{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.yaod summary{cursor:pointer;font-size:14px;color:var(--mute);user-select:none;padding:4px 0}
+.yaod summary:hover{color:var(--fg)}
+.yaod ul{margin:6px 0 2px;font-size:14px}
+.d-note{margin:18px 0 0;padding:10px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 6px 6px 0;font-size:13.5px;color:var(--mute)}
+.d-note p{margin:4px 0;color:var(--mute)}
 footer{font-size:13px;color:var(--mute);margin-top:20px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&family=Noto+Serif+TC:wght@700&display=swap">
@@ -167,26 +178,52 @@ const V="順動險悅止明入健".split(""), POS=["初","二","三","四","五"
 function changeList(a,b){
  return [0,1,2,3,4,5].filter(i=>(a^b)>>i&1).map(i=>`<li><b>${POS[i]}爻</b>由${a>>i&1?"陽轉陰（收、讓）":"陰轉陽（出、做）"}，著力點在「${WHERE[i]}」</li>`);
 }
+function shiftSummary(a,b){
+ const ch=[0,1,2,3,4,5].filter(i=>(a^b)>>i&1);
+ const toYin=ch.filter(i=>a>>i&1).length, toYang=ch.length-toYin;
+ const lo=ch.filter(i=>i<3).length, up=ch.length-lo;
+ const dir=toYin>toYang?"以「收斂放手」為主":toYang>toYin?"以「主動出擊」為主":"收放並進、剛柔互調";
+ const loc=lo>up?"重點落在內在心態與近身互動":up>lo?"重點落在外部環境與互動應對":"內在心態與外部應對同步調整";
+ return `變動重心：${dir}，${loc}。`;
+}
 function trigramChange(a,b){
  return [["下卦（內在）",a&7,b&7],["上卦（外在）",a>>3,b>>3]].filter(t=>t[1]!==t[2]).map(([n,x,y])=>`${n}由${S[x]}（${V[x]}）轉為${S[y]}（${V[y]}）`).join("；") || "內外上下卦象維持不變";
 }
 function detail(){
  const t=+$("type").value, k=+$("area").value, [st,h,ht,g,gt]=R[t][k], area=["生命","生活","職場","婚姻"][k];
  const a=bitsOf(st), bh=bitsOf(h), bg=bitsOf(g), info=b=>I[KW[b&7][b>>3]-1], x=info(a), p=P[t];
+ const chH=changeList(a,bh), chG=changeList(a,bg);
+ const weekAct=(WEEK[g]&&WEEK[g][k])?WEEK[g][k]:gt;
  $("detail").innerHTML=`<h2>路線拆解與練習・${t+1} 型 ${TYPES[t]}（${area}）</h2>
  <p>${p[0]}。路線分兩條：<b>慣性走向</b>是順著原有習氣自動滑行的路徑；<b>調整走向</b>是察覺卡點後，刻意多跨出的一步。</p>
- <h3>一、起點定位：${st}（${x[0]}）</h3>
- <p>${x[k+1]}</p>
- <h3>二、照慣性走：${st} → ${h}（${ht}）</h3>
- <p>${trigramChange(a,bh)}。</p>
- <ul>${changeList(a,bh).join("")}</ul>
- <h3>三、調整後走：${st} → ${g}（${gt}）</h3>
- <p>${trigramChange(a,bg)}。</p>
- <ul>${changeList(a,bg).join("")}</ul>
- <h3>四、本週可做的小練習</h3>
- <ol><li>回想最近一次出現「${ht}」時，當時眼前發生了什麼事？</li><li>這週挑一個低壓力的場合，試著做一次「${gt}」。</li><li>一週後回頭看：哪一步讓你覺得比較自在，哪一步還需要微調？</li></ol>
- <p>九型理論另指出：${t+1} 型壓力下往 ${p[1]} 型（${TYPES[p[1]-1]}）、成長時往 ${p[2]} 型（${TYPES[p[2]-1]}）。這和上面的卦象路線是兩套說法。</p>
- <p>卦本身不分好壞。慣性與調整的配對是類比推想，請以你的實際經驗為準。</p>`;
+ <div class="d-card d-now">
+  <h3>一、起點定位：${st}（${x[0]}）</h3>
+  <p>${x[k+1]}</p>
+ </div>
+ <div class="d-card d-habit">
+  <h3>二、照慣性走：${st} → ${h}（${ht}）</h3>
+  <p><b>${shiftSummary(a,bh)}</b></p>
+  <p class="d-sub">${trigramChange(a,bh)}。</p>
+  <details class="yaod"><summary>展開逐爻變化（共 ${chH.length} 爻）</summary><ul>${chH.join("")}</ul></details>
+ </div>
+ <div class="d-card d-adj">
+  <h3>三、調整後走：${st} → ${g}（${gt}）</h3>
+  <p><b>${shiftSummary(a,bg)}</b></p>
+  <p class="d-sub">${trigramChange(a,bg)}。</p>
+  <details class="yaod"><summary>展開逐爻變化（共 ${chG.length} 爻）</summary><ul>${chG.join("")}</ul></details>
+ </div>
+ <div class="d-card d-adj">
+  <h3>四、本週可做的小練習</h3>
+  <ol>
+   <li><b>覺察慣性：</b>回想最近一次出現「${ht}」時，當時眼前發生了什麼事？</li>
+   <li><b>刻意調整（${g}卦行動）：</b>這週挑一個低壓力的場合，試著練習「${gt}」——具體做法：<b>${weekAct}</b>。</li>
+   <li><b>一週回看：</b>哪一步讓你覺得比較自在，哪一步還需要微調？</li>
+  </ol>
+ </div>
+ <blockquote class="d-note">
+  <p>九型理論另指出：${t+1} 型壓力下往 ${p[1]} 型（${TYPES[p[1]-1]}）、成長時往 ${p[2]} 型（${TYPES[p[2]-1]}）。這和上面的卦象路線是兩套說法。</p>
+  <p>卦本身不分好壞。慣性與調整的配對是類比推想，請以你的實際經驗為準。</p>
+ </blockquote>`;
 }
 function route(){
  const [st,h,ht,g,gt]=R[$("type").value][$("area").value], a=bitsOf(st);
@@ -508,7 +545,7 @@ function paint(){
   sec.classList.add("k-"+k);
   [f,sec.querySelector("h2"),sec.querySelector(".shift-tag")].forEach(e=>e&&e.classList.add("k-"+k));
  });
- document.querySelectorAll("#detail h3,#cresult h3").forEach(h=>{
+ document.querySelectorAll("#cresult h3").forEach(h=>{
   const k=kindOf(h.textContent); if(!k)return;
   for(let e=h;e&&(e===h||e.tagName!=="H3");e=e.nextElementSibling){
    if(/^(九型理論|卦本身)/.test(e.textContent))break;
