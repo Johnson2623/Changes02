@@ -27,6 +27,7 @@ h3{margin:16px 0 0;font-size:17px}dl{margin:0}dt{font-weight:700;color:var(--acc
 .wx{font-size:14px;margin:12px 0 0;padding-top:8px;border-top:1px solid var(--line)}
 .el{display:inline-block;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 6px;margin:0 2px;font-weight:700}
 .ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.ck input{margin-top:6px;flex:none}
+ul{margin:4px 0;padding-left:1.2em}
 footer{font-size:13px;color:var(--mute);margin-top:20px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&family=Noto+Serif+TC:wght@700&display=swap">
@@ -179,7 +180,10 @@ $("type2").addEventListener("change",fill);
 fill();
 // 5 型處境自測：[卦, [生命, 生活, 職場, 婚姻] 各兩條情境]
 const C=[["大畜",[["一直進修，覺得將來會用到","累積了很多知識，還沒決定用在哪"],["買書、存教材，打算以後用","研究器材或方法很久，還沒開始做"],["私下把問題研究透，還沒提出","報告一直在補資料，但有交件日"],["讀了溝通方法，還沒跟對方試","心裡準備好想說的話，在等適當時機"]]],["觀",[["常思考人生方向，看別人怎麼選","對新的人生選項先旁觀了解"],["看很多運動或旅行資訊，還在比較","參加活動時多半在旁邊看"],["開會先聽，有看法但先不說","先摸清局勢和人際再決定參不參與"],["留意對方反應，在心裡分析","先觀察對方心情，再決定要不要開口"]]],["艮",[["想學想做的事都提不起勁","覺得還沒準備好，乾脆不開始"],["原定計畫一直擱著","假日只想不動，連喜歡的事也不做"],["用「還沒準備好」拒絕機會","工作停在原地，不想推進"],["話題一來就停住，不回應","明知該談的事，決定不碰"]]],["剝",[["能交流想法的人越來越少","原本支撐你的興趣或關係一項項消失"],["訊息越回越慢，邀約常推掉","作息變亂，運動停掉"],["越來越少參與討論","工作上的消息和人脈漸漸斷掉"],["共同活動一項項消失","兩人每天說的話越來越少"]]],["蠱",[["舊的人生課題反覆分析，卻沒有處理","同一個遺憾拖了好幾年"],["帳單或整理工作一拖再拖","身體小毛病一直沒去看"],["研究開了很多頭，沒幾件收尾","交件延遲，待辦越積越多"],["同一個問題反覆出現，沒有解決","答應處理的事拖成舊帳"]]],["否",[["覺得沒人能懂，也不想解釋","和周圍的價值觀像隔著一道牆"],["家人說話你聽著，卻不回應","求助或表達需要說不出口"],["你講專業，別人聽不懂，彼此放棄","和主管或同事各做各的，訊息不流通"],["冷靜講理，對方覺得被推開","彼此都覺得說了也沒用"]]],["泰",[["所學幫到人，自己也有收穫","想法和行動越來越一致"],["獨處和相處都安排得順","需要幫忙時說得出口，也能幫人"],["願意解釋，也聽得進回饋","跨部門合作溝通順暢"],["能說想法，也能聽對方感受","各自有空間，相聚時也投入"]]],["比",[["找到能長期交流的同好","願意讓信任的人了解自己"],["固定參加聚會或社團","主動約朋友見面"],["主動找夥伴合作","向信任的同事或前輩請教"],["主動靠近，安排兩人時間","願意讓對方進入自己的興趣或心事"]]],["大有",[["能力被認可，也願意分享","有餘力把知識教給別人"],["累積的興趣做出作品","有精力和資源招待或照顧別人"],["公開發表成果","因專業拿到資源或更大責任"],["大方分享時間和心力","能對伴侶表達欣賞，也接受對方欣賞"]]],["益",[["一個小行動開啟了新機會","改掉一個舊習慣後感到成長"],["開始運動或學習，看得到進步","調整一件日常小事，生活變順"],["先交初版，靠回饋改進","主動多做一步，帶來新的合作"],["做了一件對方在意的事","一方主動後，兩人的互動回暖"]]]];
-const TIP={大畜:"替累積的東西定一個使用日期，先拿出一小部分。",觀:"挑一件看清楚的事，試著參與一次。",艮:"先做五分鐘就能完成的一小步。",剝:"先保住一個聯絡或一個日常習慣。",蠱:"挑一件未結的事收尾，其他先暫停。",否:"用一句簡單的話說出你正在想什麼。",泰:"記下是什麼讓溝通順暢，繼續維持。",比:"固定下一次見面或合作的時間。",大有:"分享成果與功勞，也留時間恢復精力。",益:"把有效的小行動再做一次。"};
+// 本週一件事：卦 → [生命, 生活, 職場, 婚姻]
+const WEEK={"大畜":["挑一項學過的東西，寫下何時、用在哪裡","拿出一件存著的教材或器材，實際用一次","把研究整理成一頁，給一位同事看","把學到的一個溝通方法試用一次"],"觀":["從觀察到的選項中挑一個，做小實驗","報名或試做一件看了很久的事","在一次會議中說出一個看法","把你觀察到的一件事溫和告訴對方"],"艮":["做一件五分鐘內能完成、和目標有關的事","出門走十分鐘","打開停住的工作，只寫下下一步","回應一句「我聽到了，晚點聊」並做到"],"剝":["聯絡一位可以聊想法的人","保住一個習慣，例如固定就寢時間","主動問一位同事近況或進度","安排一件兩人共同做的小事"],"蠱":["挑一個舊課題，寫下一個可做的處理步驟","處理一張帳單或預約一次看診","收尾一件做到七成的事","挑一件舊帳，約時間只談這一件"],"否":["對信任的人說一句目前的感受","回家人一句完整的話，而非只點頭","用對方聽得懂的例子解釋一次","先說感受，再說道理"],"泰":["幫一個人解決一個問題","記下讓這週順暢的一個做法","向合作對象請一次回饋","各說一件本週想要對方知道的事"],"比":["約一位同好交流一次","固定下一次聚會或見面的時間","邀一位夥伴一起做一件事","安排一段不看手機的兩人時間"],"大有":["把會的東西分享給一個人","展示一件自己的作品","發表一項成果，並提到幫過你的人","具體稱讚對方一件事"],"益":["把有效的小行動再做一次","記錄這週一個小進步","交出一份初版並收一個意見","再做一件對方在意的事"]};
+// 路線：[起點, 慣性卦, 調整卦, 原本所屬領域]
+const PATH=[["大畜","艮","泰",0],["觀","剝","比",1],["大畜","蠱","大有",2],["觀","否","益",3]];
 const PAIR=[["大畜","艮","還在學、有下一步嗎？有偏大畜，沒有偏艮。"],["觀","否","雙方還知道彼此在想什麼嗎？通偏觀，不通偏否。"],["大畜","蠱","累積的是實力，還是欠著的事？實力偏大畜，欠事偏蠱。"],["艮","剝","是停住不動，還是原有的支持正在流失？前者偏艮，後者偏剝。"]];
 AREAS.forEach((a,i)=>$("carea").add(new Option(a,i)));
 function checks(){
@@ -187,6 +191,25 @@ function checks(){
  // 交錯排列，不顯示卦名，減少先入為主
  $("checks").innerHTML=[0,1].flatMap(j=>C.map((_,i)=>{const h=(i*3+j*5)%10;return `<label class="ck"><input type="checkbox" value="${h}"><span>${C[h][1][k][j]}</span></label>`})).join("");
  $("cresult").innerHTML="";
+}
+const scen=(name,k)=>C.find(c=>c[0]===name)[1][k];
+const diff=(x,y)=>{const a=bitsOf(x),b=bitsOf(y);return [0,1,2,3,4,5].filter(i=>(a^b)>>i&1).map(i=>POS[i]+"爻").join("、")};
+const list=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join("")}</ul>`;
+function extra(n,k){
+ const why=[...document.querySelectorAll("#checks input:checked")].filter(x=>C[+x.value][0]===n).map(x=>x.nextElementSibling.textContent);
+ const starts=PATH.some(p=>p[0]===n), kind=starts?"起點卦":PATH.some(p=>p[1]===n)?"慣性卦":"調整卦";
+ const paths=PATH.filter(p=>p.slice(0,3).includes(n));
+ const route=paths.flatMap(([st,h,g,area])=>{
+  const to=(x,t)=>`${AREAS[area]}路線：${st} → ${x}（${t}，變${diff(st,x)}）`;
+  return starts?[to(h,"慣性"),to(g,"調整")]:[n===h?to(h,"慣性"):to(g,"調整")]});
+ const [st,h,g]=paths[0];
+ let warnTitle, warn;
+ if(kind==="慣性卦"){warnTitle=`可轉向 ${g}：出現這些事代表在鬆動`;warn=scen(g,k)}
+ else{const back=[...new Set(paths.map(p=>p[1]))];warnTitle=`退回提醒：留意是否走向 ${back.join("、")}`;warn=back.flatMap(x=>scen(x,k))}
+ return `<h3>你的依據</h3>${list(why)}
+ <h3>位置與路線</h3><p>${n}是<b>${kind}</b>。</p>${list(route)}
+ <h3>本週一件事</h3><p><b>${WEEK[n][k]}。</b></p>
+ <h3>${warnTitle}</h3>${list(warn)}`;
 }
 function judge(){
  const k=+$("carea").value, score=Array(10).fill(0);
@@ -196,7 +219,7 @@ function judge(){
  const keep=asked; asked={k};
  const hints=PAIR.filter(p=>win.includes(p[0])&&win.includes(p[1])).map(p=>`<p><b>${p[0]}／${p[1]}：</b>${p[2]}</p>`).join("");
  const head=win.length>1?`<section style="grid-column:1/-1"><h2>${win.length} 卦同分</h2><p>${win.join("、")}。請回想哪些事最常發生。</p>${hints}</section>`:"";
- $("cresult").innerHTML=head+win.map(n=>{const b=bitsOf(n);return card(`目前較像（符合 ${top} 項）`,b).replace("</section>",explain(b,"此卦的一般意思：")+`<p><b>可以試試：</b>${TIP[n]}</p></section>`)}).join("");
+ $("cresult").innerHTML=head+win.map(n=>{const b=bitsOf(n);return card(`目前較像（符合 ${top} 項）`,b).replace("</section>",explain(b,"此卦的一般意思：")+extra(n,k)+"</section>")}).join("");
  asked=keep;
 }
 $("carea").onchange=checks;
